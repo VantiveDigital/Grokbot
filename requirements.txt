@@ -1,1 +1,5 @@
-requests
+# VANTIVE scripts venv (/home/box/vantive/venv). Install: venv/bin/pip install -r requirements.txt
+requests==2.34.2
+pillow==13.0.0          # map_grid heatmap PNGs
+playwright==1.65.3      # monthly_report PNG + nap_check JS render (uses /usr/bin/google-chrome)
+psycopg[binary]==3.3.10 # onboarding_read (SUPABASE_CONNECTION_STRING)

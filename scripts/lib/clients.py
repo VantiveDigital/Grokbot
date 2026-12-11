@@ -1,0 +1,21 @@
+"""Client registry: /home/box/vantive/clients.json."""
+import json
+
+from .common import CLIENTS_FILE
+
+
+def load_all():
+    with open(CLIENTS_FILE) as f:
+        return json.load(f)["clients"]
+
+
+def get(slug):
+    for c in load_all():
+        if c["slug"] == slug:
+            return c
+    names = ", ".join(c["slug"] for c in load_all())
+    raise SystemExit(f"unknown client '{slug}'. Known: {names}")
+
+
+def active():
+    return [c for c in load_all() if c.get("is_client", True) and c.get("status") not in ("churned",)]
