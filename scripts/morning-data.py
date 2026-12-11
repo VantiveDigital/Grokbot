@@ -24,7 +24,9 @@ import requests
 
 BASE = "https://services.leadconnectorhq.com"
 LOC = "GY3BivehAQfb1KXvTJtM"
-NIK_PHONE = "+447432504751"
+import json as _j, os as _o, pathlib as _p
+_OWNER = _o.environ.get("VANTIVE_OWNER_PHONE") or (_j.loads((_p.Path(__file__).resolve().parent.parent/"owner.json").read_text()).get("owner_phone","") if (_p.Path(__file__).resolve().parent.parent/"owner.json").exists() else "")
+NIK_PHONE = _OWNER
 ALERT_FROM = "+447863766382"
 STATE = "/home/box/vantive/state/morning-data-last-run.txt"
 UK = ZoneInfo("Europe/London")
