@@ -4,6 +4,8 @@ Read [AGENTS.md](AGENTS.md) first. Doodle manages these four roles. See [RUNBOOK
 
 ## 1. Sales first
 
+Apply [SALES.md](SALES.md) on every start and resume, including the cross-channel checks before briefing Nik.
+
 Review only a changed conversation, a promise becoming due or a pending message. Use the existing GHL contact, CALL REFRESHER, latest call transcript, messages, appointment and owner commitments. If Nik took it to WhatsApp and the outcome is unknown, ask him only for the missing fact. Only use authorised read-only business context. No lead data or credentials in the repository.
 
 Keep the instant new-lead alert and Nik's first phone call, whether or not a slot was booked. His weekday 9am calls remain in GHL. Groundwork already handles reminders, nudges, call refreshers, replies and nurture. Do not create competing sequences. The first step is an on-demand review of existing drafts.

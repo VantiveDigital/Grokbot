@@ -48,3 +48,10 @@ class Doodle(unittest.TestCase):
         self.assertIsNone(candidate(dict(row,last_call=NOW),NOW))
         self.assertIsNone(candidate(dict(row,callback=NOW.date()+timedelta(days=1)),NOW))
         self.assertEqual(candidate(dict(row,slot=NOW),NOW)['priority'],0)
+
+    def test_sales_holds_and_conflicts(self):
+        row = dict(ref='a', state='engaged', callback=NOW.date(), promise=NOW.date(),
+                   payment_review=True, last_call=NOW)
+        self.assertIsNone(candidate(dict(row, contact_hold=True), NOW))
+        self.assertTrue(candidate(row, NOW)['check'].startswith('Owner review only'))
+        self.assertIsNone(candidate(dict(row, manual_state='won'), NOW))
