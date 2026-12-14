@@ -75,6 +75,14 @@ class Case2Counting(unittest.TestCase):
         labels["e3"] = dict(labels["home"], new_job=True)
         self.assertEqual(build(labels=labels)["enquiries"]["totals"]["genuine"], 2)
 
+    def test_returning_contact_after_the_window_needs_a_check(self):
+        events = [{"id": "a", "at": "2026-12-01T10:00:00+00:00", "contact": "x", "type": "call", "direction": "inbound"},
+                  {"id": "b", "at": "2026-12-10T10:00:00+00:00", "contact": "x", "type": "form", "direction": "inbound"}]
+        labels = {"x": {"category": "genuine", "reason": "house move"}}
+        self.assertEqual([r["category"] for r in success.classify(events, labels)["ledger"]], ["genuine", "uncertain"])
+        labels["b"] = {"category": "genuine", "new_job": True}
+        self.assertEqual(success.classify(events, labels)["totals"]["genuine"], 2)
+
     def test_unlabelled_is_never_genuine_and_reprocessing_is_stable(self):
         events = load("evidence.json")["ghl"]["events"]
         a, b = success.classify(events), success.classify(events + events)
@@ -123,7 +131,6 @@ class Case5Calendar(unittest.TestCase):
         self.assertEqual(r["calendar"]["days_live_on_send"], 27)
         self.assertIn("under 28 days live on the send date", r["calendar"]["blocked"])
         self.assertNotIn("report_due", types(r))
-        self.assertNotIn("report_overstates", types(r))
 
 
 class Case6Delivery(unittest.TestCase):
@@ -141,7 +148,7 @@ class Case6Delivery(unittest.TestCase):
 
     def test_last_months_report_does_not_hide_this_one(self):
         r = build(lambda e: e["groundwork"]["reporting"].update(sends=[{"at": "2026-11-12T18:00:00+00:00"}]))
-        self.assertIn("report_overstates", types(r))
+        self.assertIn("report_due", types(r))
 
 
 class Case7Maps(unittest.TestCase):

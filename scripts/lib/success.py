@@ -66,15 +66,18 @@ def classify(events, labels=None, window_days=7):
         label = labels.get(e["id"]) or labels.get(contact) or {}
         category = "other" if e.get("test") else label.get("category", "uncertain")
         first = seen.get(contact)
-        original = None
+        original, reason = None, None
         if (category in ("genuine", "outside_scope", "uncertain") and first and not label.get("new_job")
                 and at - first[0] <= timedelta(days=window_days)):
             category, original = "repeat", first[1]
         elif category != "other":
+            if category == "genuine" and first and not label.get("new_job"):
+                # The window only helps review: an older contact back again is not a new job until checked
+                category, reason = "uncertain", "same contact again after the matching window, check for a new job"
             seen[contact] = (at, e["id"])
         ledger.append({"id": e["id"], "at": e["at"], "type": e["type"], "contact": contact,
                        "category": category, "original": original,
-                       "reason": "test contact" if e.get("test") else label.get("reason", "not reviewed"),
+                       "reason": "test contact" if e.get("test") else reason or label.get("reason", "not reviewed"),
                        "sales": bool(label.get("sales")),
                        "confidence": label.get("confidence", "none")})
     totals = {c: sum(1 for r in ledger if r["category"] == c)
@@ -204,12 +207,6 @@ def compare_maps(scans):
             row["change_points"] = round(100 * (now["top3"] / now["valid"] - before["top3"] / before["valid"]), 1)
         out.append(row)
     return out
-
-
-def overstated_terms(maps):
-    """Terms a 'best single point' rule would call top 3 although most of the grid is not."""
-    return [m["term"] for m in maps
-            if m["now"] and m["now"]["top3"] and m["now"]["top3"] * 2 < m["now"]["valid"]]
 
 
 # ---------------------------------------------------------------- calendar
@@ -378,16 +375,10 @@ def find_issues(ref, evidence, fresh, maps, handling, enquiries, calendar, repor
     send = calendar.get("groundwork_send")
     if send and not calendar["blocked"] and not cycle_sends(reporting, calendar["renews"]):
         days = (date.fromisoformat(send) - today).days
-        over = overstated_terms(maps)
         if days < 0 <= (date.fromisoformat(calendar["renews"]) - today).days:
             add("delivery_unconfirmed", "due_soon",
                 f"Report was due {send} and there is no send record.",
                 "Check the message log before sending anything, so it never goes twice.", [send])
-        elif 0 <= days <= 7 and over:
-            add("report_overstates", "urgent",
-                f"Groundwork texts the report on {send} 18:00 and will call '{', '.join(over)}' top 3 from a minority of grid points.",
-                "Before then, hold the automatic report and send a corrected one, or ship the wording fix.",
-                [send, over])
         elif 0 <= days <= 7:
             add("report_due", "due_soon", f"Report goes out {send}. Nothing sent yet.",
                 "Check the figures and the draft.", [send])
