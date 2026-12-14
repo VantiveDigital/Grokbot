@@ -1,0 +1,474 @@
+{
+ "identity": {
+  "client_id": "c-1",
+  "slug": "sample-removals",
+  "name": "Sample Removals",
+  "first_name": "Sam",
+  "town": "Sampletown",
+  "ghl_location_id": "loc-synthetic",
+  "gbp_location_id": "locations/1",
+  "stripe_subscription_id": "sub_synthetic"
+ },
+ "groundwork": {
+  "client_id": "c-1",
+  "collected_at": "2026-12-14T18:00:00+00:00",
+  "work_done": [
+   "website built"
+  ],
+  "trends": {},
+  "scans": [
+   {
+    "at": "2026-11-15T10:00:00+00:00",
+    "grid_generation": 0,
+    "size": 7,
+    "radius_km": 5.0,
+    "centre": "52.0,-1.5",
+    "provider": "dataforseo",
+    "terms": {
+     "removals sampletown": [
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      }
+     ]
+    }
+   },
+   {
+    "at": "2026-12-08T10:00:00+00:00",
+    "grid_generation": 0,
+    "size": 7,
+    "radius_km": 5.0,
+    "centre": "52.0,-1.5",
+    "provider": "dataforseo",
+    "terms": {
+     "removals sampletown": [
+      {
+       "position": 2
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": 8
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      },
+      {
+       "position": null
+      }
+     ]
+    }
+   }
+  ],
+  "reporting": {
+   "reports_enabled": true,
+   "opted_out": false,
+   "reports_since": "2026-11-16",
+   "live_since": "2026-11-16",
+   "recipient_verified": true,
+   "viewed": null,
+   "sends": []
+  }
+ },
+ "stripe": {
+  "subscription_id": "sub_synthetic",
+  "collected_at": "2026-12-14T18:00:00+00:00",
+  "status": "trialing",
+  "amount": 19700,
+  "period_end": "2026-12-19T09:00:00+00:00"
+ },
+ "ghl": {
+  "location_id": "loc-synthetic",
+  "collected_at": "2026-12-14T18:00:00+00:00",
+  "from": "2026-11-01",
+  "to": "2026-12-14",
+  "limits_hit": [],
+  "events": [
+   {
+    "id": "e1",
+    "at": "2026-12-10T10:00:00+00:00",
+    "contact": "home",
+    "type": "call",
+    "direction": "inbound",
+    "status": "completed",
+    "duration": 120,
+    "kind": "other",
+    "test": false
+   },
+   {
+    "id": "e2",
+    "at": "2026-12-10T15:00:00+00:00",
+    "contact": "home",
+    "type": "call",
+    "direction": "inbound",
+    "status": "completed",
+    "duration": 60,
+    "kind": "other",
+    "test": false
+   },
+   {
+    "id": "e3",
+    "at": "2026-12-11T09:00:00+00:00",
+    "contact": "home",
+    "type": "form",
+    "direction": "inbound",
+    "status": "completed",
+    "duration": null,
+    "kind": "other",
+    "test": false
+   },
+   {
+    "id": "e4",
+    "at": "2026-12-11T09:30:00+00:00",
+    "contact": "home",
+    "type": "chat",
+    "direction": "inbound",
+    "status": "completed",
+    "duration": null,
+    "kind": "other",
+    "test": false
+   },
+   {
+    "id": "e5",
+    "at": "2026-12-11T12:00:00+00:00",
+    "contact": "supplier",
+    "type": "call",
+    "direction": "inbound",
+    "status": "completed",
+    "duration": 90,
+    "kind": "other",
+    "test": false
+   },
+   {
+    "id": "e6",
+    "at": "2026-12-12T12:00:00+00:00",
+    "contact": "hangup",
+    "type": "call",
+    "direction": "inbound",
+    "status": "no-answer",
+    "duration": null,
+    "kind": "other",
+    "test": false
+   },
+   {
+    "id": "e7",
+    "at": "2026-12-12T12:00:00+00:00",
+    "contact": "hangup",
+    "type": "sms",
+    "direction": "outbound",
+    "status": "delivered",
+    "duration": null,
+    "kind": "textback",
+    "test": false
+   },
+   {
+    "id": "e8",
+    "at": "2026-12-12T12:01:00+00:00",
+    "contact": "hangup",
+    "type": "sms",
+    "direction": "outbound",
+    "status": "delivered",
+    "duration": null,
+    "kind": "native_textback",
+    "test": false
+   }
+  ]
+ },
+ "google": {
+  "gbp_location_id": "locations/1",
+  "collected_at": "2026-12-14T18:00:00+00:00",
+  "from": "2026-11-16",
+  "to": "2026-12-11",
+  "calls": 0,
+  "websiteClicks": 1,
+  "views": 92,
+  "reviews": {
+   "total": 8,
+   "rating": 5.0,
+   "unreplied": 0,
+   "third_place_typical": 87
+  }
+ },
+ "site": {
+  "url": "https://example.test/",
+  "collected_at": "2026-12-14T18:00:00+00:00",
+  "unsupported_claims": [],
+  "claims_to_check": []
+ }
+}

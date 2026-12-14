@@ -7,8 +7,10 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DATA = os.path.join(ROOT, "data")
-CLIENTS_FILE = os.path.join(ROOT, "clients.json")
+# Real client records can live outside the checkout. Unset keeps the old paths.
+PRIVATE = os.environ.get("VANTIVE_PRIVATE_DIR", "").strip() or ROOT
+DATA = os.path.join(PRIVATE, "data")
+CLIENTS_FILE = os.path.join(PRIVATE, "clients.json")
 UK = ZoneInfo("Europe/London")
 
 SECRET_ENVS = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GBP_REFRESH_TOKEN", "DATAFORSEO_LOGIN",

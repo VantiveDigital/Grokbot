@@ -128,3 +128,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
 - **On demand** `check_director.py`
 - **What it does:** re-runs any bot check whose digest is older than 12 hours, then prints the top items for each bot plus one next action each.
 - **What to do next:** decide, then delegate. Only decisions and urgent items go to Nik, batched together.
+
+## Client success checks
+
+Read-only evidence, one private record per client, unsent drafts and an exceptions list. See [docs/client-success.md](docs/client-success.md).

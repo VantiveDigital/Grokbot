@@ -1,0 +1,26 @@
+{
+ "totals": {
+  "genuine": 1,
+  "repeat": 3,
+  "other": 1,
+  "outside_scope": 0,
+  "uncertain": 1,
+  "raw": 6
+ },
+ "issues": [
+  [
+   "urgent",
+   "report_overstates"
+  ],
+  [
+   "due_soon",
+   "trial_ending"
+  ],
+  [
+   "investigate",
+   "textback_duplicate"
+  ]
+ ],
+ "groundwork_send": "2026-12-16",
+ "planning_date": "2026-12-14"
+}

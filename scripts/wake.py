@@ -6,7 +6,7 @@ import sqlite3
 import sys
 import time
 from pathlib import Path
-from lib.common import ROOT, UK
+from lib.common import PRIVATE, UK
 from datetime import datetime
 
 ROLES = {'sales':'Sales','forms':'Onboarding','morning':'Doodle',
@@ -50,17 +50,44 @@ def gate(db, mode, data, now):
     db.execute('delete from seen where at < ?', (now-90*86400,))
     changed = [i for i,key in enumerate(keys) if db.execute(
         'insert or ignore into seen values (?,?)',(key,now)).rowcount]
+    if mode in ('care','ops'):
+        db.execute('create table if not exists pending (key text primary key, ref text, mode text, item text, at integer)')
+        for i in changed:
+            item = data['items'][i]
+            db.execute('delete from pending where mode=? and ref=?', (mode, item['ref']))
+            db.execute('insert into pending values (?,?,?,?,?)', (keys[i], item['ref'], mode, json.dumps(item, sort_keys=True), int(now)))
     if changed:
         return dict(wake=ROLES[mode], mode=mode, indexes=changed if mode not in ('morning','reply') else None)
     return None
 
+def pending(db, ref=None):
+    """List handed-over issues nobody has acknowledged, or acknowledge one by ref."""
+    db.execute('create table if not exists pending (key text primary key, ref text, mode text, item text, at integer)')
+    if ref:
+        return db.execute('delete from pending where ref=?', (ref,)).rowcount
+    return [json.loads(r[0]) for r in db.execute('select item from pending order by at, ref')]
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('mode',choices=ROLES)
-    mode = ap.parse_args().mode
+    ap.add_argument('mode',choices=[*ROLES,'pending','ack'])
+    ap.add_argument('--ref', help='issue ref to acknowledge')
+    args = ap.parse_args()
+    mode = args.mode
     try:
+        if mode in ('pending','ack'):
+            if mode == 'ack' and not args.ref:
+                raise ValueError('ref')
+            (Path(PRIVATE)/'state').mkdir(exist_ok=True, mode=0o700)
+            db = sqlite3.connect(Path(PRIVATE)/'state'/'wakes.sqlite3',timeout=10)
+            try:
+                with db:
+                    out = pending(db, args.ref if mode == 'ack' else None)
+            finally:
+                db.close()
+            print(json.dumps({'acknowledged': out} if mode == 'ack' else {'items': out}))
+            return 3 if mode == 'pending' and out else 0
         data = json.load(sys.stdin)
-        directory = Path(ROOT)/'state'
+        directory = Path(PRIVATE)/'state'
         directory.mkdir(exist_ok=True, mode=0o700)
         db = sqlite3.connect(directory/'wakes.sqlite3',timeout=10)
         try:
