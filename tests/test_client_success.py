@@ -188,6 +188,11 @@ class Case9NoOutreachNoCash(unittest.TestCase):
         self.assertIn("client opted out", drafts.fortnightly_draft(r, "Sam")[1])
         self.assertNotIn("report_due", types(r))
 
+    def test_unpaid_is_flagged_privately(self):
+        r = build(lambda e: e["stripe"].update(status="unpaid"))
+        self.assertIn("billing_problem", types(r))
+        self.assertNotIn("unpaid", drafts.monthly_draft(r, "Sam")[0].lower())
+
     def test_trial_is_not_cash_and_money_stays_private(self):
         r = build()
         self.assertIn("Not collected until Stripe shows it", drafts.call_brief(r, "Sam"))

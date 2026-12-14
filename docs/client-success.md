@@ -17,7 +17,7 @@ No model is called anywhere in this flow.
 ## Commands
 
 ```
-python scripts/collect_evidence.py --client SLUG      # or --all
+python scripts/collect_evidence.py --client SLUG      # or --all (active and setting up; name prospects explicitly)
 python scripts/client_success.py build --client SLUG
 python scripts/client_success.py portfolio
 python scripts/client_success.py care-items | python scripts/wake.py care

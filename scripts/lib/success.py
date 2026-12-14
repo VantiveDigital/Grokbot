@@ -397,6 +397,9 @@ def find_issues(ref, evidence, fresh, maps, handling, enquiries, calendar, repor
             end = when(billing["period_end"]).date().isoformat()
             add("trial_ending", "due_soon", f"Trial ends {end}. First charge follows.",
                 "Call with the evidence before the charge date.", [end])
+    if billing.get("status") in ("past_due", "unpaid"):
+        add("billing_problem", "due_soon", f"Subscription is {billing['status']}.",
+            "Private. Nik decides what happens; do not chase from this list.", [billing["status"]])
     for p in promises:
         if p.get("due") and date.fromisoformat(p["due"]) <= today + timedelta(days=2):
             add(f"promise_{p['id']}", "due_soon", f"Promise due {p['due']}: {p['what']}. Delivery unconfirmed.",
