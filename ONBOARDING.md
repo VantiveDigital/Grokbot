@@ -1,5 +1,7 @@
 # VANTIVE | From submitted form to handover
 
+**Read [RC1.md](RC1.md) on every start and resume.** Preserve existing installations. A submitted form starts reconciliation and preparation. It does not approve overwriting a location or rolling out a test release.
+
 Working checklist agreed in principle with Nik, 14 December 2026. The Groundwork form stays. Normal delivery is 1–3 days when ready. Verification and existing domain access can extend this. Do not promise a fixed ranking date or change commercial terms.
 
 ## Entry and ownership
@@ -11,7 +13,7 @@ Working checklist agreed in principle with Nik, 14 December 2026. The Groundwork
 
 ## Account setup and website shell
 
-- Use signed-in GHL agency browser control for the sub-account. Verify the current approved snapshot against Vantive Template before use. The working candidate is “Vantive - Trade Onboarding (from Template, Nov 2026)”. Never reload blindly or overwrite the older template. Set Europe/London, business details, integration and Groundwork location mapping.
+- Use signed-in GHL agency browser control for the sub-account. Verify **Vantive - Trade Onboarding - Dec 2026 RC1** v1 from Vantive Template. November is rollback only. Check the private case record for release approval and the actual installed version. If unknown, inspect before acting. Set Europe/London, business details, integration and Groundwork location mapping.
 - **Clone the AI Studio site immediately** so forms, chat and notifications can be tested during setup. Reuse the shared preview's layout, calls to action and colours. Confirm the account, domain and widget before publishing. Keep unverified claims, example reviews and template tours off the site.
 - Populate Company Email, Company Address, Opening Hours and Lead Alert Number. Alerts initially go to Nik. Populate Company Phone when assigned and Google Reviews URL when verified. Check for blank or inherited values. Do not invite a GHL web user. Nik decides LeadConnector access.
 - Use the standard bot and workflows. Check the account's Enquiry Message mapping, including returning customers. Deploy live chat to the account's own widget and use the correct embed. Prefer chat only, no voice chooser. Confirm the knowledge base uses this business's website and examples. Store the actual job description. One summary triggers one opportunity and one alert.
@@ -36,12 +38,12 @@ Working checklist agreed in principle with Nik, 14 December 2026. The Groundwork
 |---|---|
 | Form | Correct location, contact, job description, opportunity, confirmation and one complete alert. |
 | Chat | Opens directly. Correct business and phone. New and returning enquiries captured and routed once after the expected delay. |
-| Calls | Answered call forwards. Eligible missed call receives exactly one immediate text. Reply stops the appropriate reminder. No double sends. |
+| Calls | One immediate SMS per rolling 24 hours. Repeated attempts do not reset the clock. Keep the four-hour reminder unless a reply, completed call, SMS error or expiry cancels it. Test both helpers and native SMS separately. |
 | Reviews | Link opens the correct listing. One request path. Sensitive reviews held. Verify the first real auto-response later. |
 | Website and posts | Live domain, SSL, accurate claims, functional phone links and correctly connected posting account. |
 | Reporting | Correct account and baseline. No public baseline report. Verify billing cycle, monthly report and two-week check-in. Prevent overlap with other schedulers. |
 
-Use approved test recipients only. Record failures and leave test records for Nik. No blind changes to live workflows. Review link clicked, legacy review requests, job-completed and no-review-close workflows are candidates for retirement only after dependency and template tests. Keep Voice AI foundations dormant unless sold.
+Use approved test recipients only. Record failures and leave test records for Nik. No blind changes to live workflows. The legacy review chain and job-stage automations are intentionally excluded from RC1. Do not republish them. Reputation and NFC own reviews. Voice AI is a separate upsell.
 
 ## Final handover gate
 

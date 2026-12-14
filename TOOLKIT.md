@@ -22,6 +22,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
   - Send the draft to Doodle.
 
 ## Onboarding
+- Read [ONBOARDING.md](ONBOARDING.md) and [RC1.md](RC1.md) before every case. Check the installed version and preserve legacy exceptions.
 - **On demand** `check_onboarding.py`
 - **What it covers, for each trial or onboarding client:**
   - Google verification
@@ -48,7 +49,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
     2. Check the numbers.
     3. Doodle sends it. The scripts never send anything.
   - **When a report can't go out yet:** "no report phone" or "billing unpaid" means it has to wait for Doodle first.
-  - **When missed calls weren't texted back:** MCTB is published everywhere, so look at the workflow's trigger and conditions (read-only) and report back.
+  - **When missed calls weren't texted back** check current publication, recent contact history, cooldown, delivery and forwarding. Do not count repeated misses within the same 24-hour cooldown as separate failures.
 
 ## Google & Web
 - **On demand** `check_google_web.py`

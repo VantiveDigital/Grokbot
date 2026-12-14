@@ -1,5 +1,7 @@
 # VANTIVE | Grokbot
 
+Onboarding starts with [AGENTS.md](AGENTS.md), [ONBOARDING.md](ONBOARDING.md) and the [December RC1 installation and test sheet](RC1.md). Read these on every resumed case too.
+
 **Start with [AGENTS.md](AGENTS.md)** for the five roles and restart instructions. [RUNBOOK.md](RUNBOOK.md) describes the proposed routines and reply checks. This is a repository handover only. The older toolkit below describes individual utilities.
 
 Plain non-AI scripts that VANTIVE's Grok Bots call to save usage. AI only does judgement and writing.

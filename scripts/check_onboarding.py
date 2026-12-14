@@ -11,16 +11,18 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import clients  # noqa: E402
 from lib.checks import Digest, fresh, latest, run  # noqa: E402
-from lib.common import uk_today  # noqa: E402
+from lib.common import uk_today, onboarding_url  # noqa: E402
+from lib.workflow_profile import inventory
 
 
 def main():
     d = Digest("Onboarding")
+    d.note("Read ONBOARDING.md and RC1.md before setup. RC1 awaits import and delivery QA.")
     everyone = "--all" in sys.argv
     cs = [c for c in clients.active() if everyone or c.get("billing_status") in ("trialing", None, "") or c.get("status") == "onboarding"]
     today = uk_today()
     ob, ob_age = latest("onboarding_read")
-    if os.environ.get("SUPABASE_CONNECTION_STRING"):
+    if onboarding_url():
         ob, ob_age, _ = fresh("onboarding_read", max_age_h=24, run_args=[])
     forms = {f["client"]: f for f in (ob or {}).get("forms", []) if f.get("client") and f.get("status") == "submitted"}
     partial = {f["client"]: f for f in (ob or {}).get("forms", []) if f.get("client") and f.get("status") != "submitted"}
@@ -45,11 +47,18 @@ def main():
         else:
             d.need(f"{n}: no Google profile id on file")
         if c.get("ghl_location_id"):
-            w, _, _ = fresh("ghl_workflows", s, 24, ["--client", s])
-            if w:
-                bad = [k for k, v in w["standard"].items() if v != "published"]
+            w, age, error = fresh("ghl_workflows", s, 24, ["--client", s])
+            if error or not w or age is None or age > 24 or not w.get("workflows"):
+                d.need(f"{n}: workflow inventory unavailable or stale. Verify in GHL.")
+            else:
+                result = inventory(w["workflows"], c.get("snapshot_profile") or
+                                   ("rc1" if w.get("profile") == "rc1" else "auto"))
+                bad = [k + " " + v for k, v in result["standard"].items() if v != "published"]
+                bad.extend("unexpected live " + k for k in result["conflicts"])
                 if bad:
-                    d.need(f"{n}: GHL workflows not live: {', '.join(bad)}")
+                    d.need(f"{n}: GHL inventory needs review: {', '.join(bad)}")
+        else:
+            d.need(f"{n}: verify GHL location before setup")
         if s in partial and s not in forms:
             d.need(f"{n}: onboarding form not finished (missing {'/'.join(partial[s]['missing_sections'][:4])})")
         elif s not in forms:
@@ -61,8 +70,8 @@ def main():
         d.do("Unverified profiles: ask Doodle to get the client to finish Google verification (video/postcard)")
     if any("services on the profile" in x for x in d.attention):
         d.do("Pick services from local search data (Research/SEO) and match the website; profile edits need Doodle's go-ahead")
-    if not os.environ.get("SUPABASE_CONNECTION_STRING"):
-        d.note("forms read from the last Supabase MCP export; set SUPABASE_CONNECTION_STRING for live reads")
+    if not onboarding_url():
+        d.note("Forms are cached. Verify submission using SUPABASE_READONLY_URL before setup.")
     d.print(10)
 
 
