@@ -1,4 +1,6 @@
-# VANTIVE ops scripts
+# VANTIVE | Grokbot
+
+**Start with [AGENTS.md](AGENTS.md)** for the five roles and restart instructions. [RUNBOOK.md](RUNBOOK.md) describes the proposed routines and reply checks. This is a repository handover only. The older toolkit below describes individual utilities.
 
 Plain non-AI scripts that VANTIVE's Grok Bots call to save usage. AI only does judgement and writing.
 
@@ -6,7 +8,7 @@ Plain non-AI scripts that VANTIVE's Grok Bots call to save usage. AI only does j
 
 - No secrets in code (environment variables only).
 - Read-only unless the script says otherwise.
-- Every script is tested on real data before being listed.
+- See RUNBOOK.md for test scope. New checks use stdout and private local state.
 
 `scripts/morning-data.py` writes its last-run time to `/home/box/vantive/state/morning-data-last-run.txt` and needs `requests`.
 Per-bot usage is in `TOOLKIT.md`. `clients.example.json` shows the structure of `clients.json`, which stays on the box.

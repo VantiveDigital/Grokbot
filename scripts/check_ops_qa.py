@@ -10,10 +10,10 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import clients  # noqa: E402
 from lib.checks import Digest, fresh, latest, run  # noqa: E402
-from lib.common import uk_today  # noqa: E402
+from lib.common import onboarding_url, stripe_key, uk_today  # noqa: E402
 
 ENV = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GBP_REFRESH_TOKEN", "DATAFORSEO_LOGIN", "DATAFORSEO_PASSWORD", "GHL_VANTIVE_PIT",
-       "STRIPE_SECRET_KEY", "SUPABASE_CONNECTION_STRING", "PAGESPEED_API_KEY"]
+       "PAGESPEED_API_KEY"]
 FRESH = {"client_stats": 24 * 8, "report_due": 48, "gbp_audit": 72, "site_check": 72, "ghl_workflows": 72, "dfs_balance": 48, "vantive_pipeline": 48}
 KEY_FIELDS = ["gbp_location_id", "ghl_location_id", "website", "report_phone", "first_name", "stripe_customer_id", "town"]
 
@@ -21,6 +21,10 @@ KEY_FIELDS = ["gbp_location_id", "ghl_location_id", "website", "report_phone", "
 def main():
     d = Digest("Ops & QA")
     missing = [e for e in ENV if not os.environ.get(e)]
+    if not stripe_key():
+        missing.append("STRIPE_RESTRICTED_KEY")
+    if not onboarding_url():
+        missing.append("SUPABASE_READONLY_URL")
     d.note("env keys missing: " + (", ".join(missing) or "none"))
     for c in clients.active():
         if c.get("ghl_location_id") and not os.environ.get(c.get("ghl_token_env") or f"GHL_TOKEN_{c['ghl_location_id']}"):

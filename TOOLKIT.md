@@ -3,7 +3,7 @@
 Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.md`.
 
 - **Running a script:** `venv/bin/python scripts/<name>.py`, from `/home/box/vantive`.
-- **Start here:** every bot begins with its `check_<bot>.py`. It prints a short digest in three parts: **Needs attention**, **Next actions** and **Data gaps**. It re-runs a script only when that script's data is stale.
+- **Start with [AGENTS.md](AGENTS.md)**. Use [RUNBOOK.md](RUNBOOK.md) for triggers. This is a legacy reference only. Ignore historical timing and outbound suggestions.
 - **Safety:** the checks are read-only. They never send, edit, delete or spend.
 - **Who acts:** bots report to Doodle. Nothing goes to Nik or a client directly.
 - **What is already true about the data:**
@@ -11,7 +11,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
   - Groundwork's data can be unreliable, so cross-check it against these scripts.
 
 ## Sales
-- **Run:** `check_sales.py`, each morning and mid-afternoon. It refreshes `vantive_pipeline.py` if the data is older than 6 hours.
+- **On demand** `check_sales.py`
 - **What the output means:**
   - The warm count leaves out the bulk stages: SMS Outreach, Cold Call, Long Term Nurture and Not Interested.
   - "Went quiet" means a warm lead hasn't moved stage or been updated for 7 days or more. The freshest ones are listed first.
@@ -22,7 +22,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
   - Send the draft to Doodle.
 
 ## Onboarding
-- **Run:** `check_onboarding.py`, daily while anyone is on trial. Add `--all` to check every client.
+- **On demand** `check_onboarding.py`
 - **What it covers, for each trial or onboarding client:**
   - Google verification
   - Services on the profile (target about 32, matching the website)
@@ -37,7 +37,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
 - **What to do next:** send one batched change list per client to Doodle. Edits go into the GHL version of the site only.
 
 ## Client Care
-- **Run:** `check_client_care.py`, daily.
+- **On demand** `check_client_care.py`
   - It refreshes `report_due` (every 12 hours) and `client_stats` (weekly, which takes a few minutes).
 - **What the output means:**
   - **Reports due:** listed for the next 7 days. Monthly reports are due 5 days before the Stripe renewal, and the fortnightly text 14 days later.
@@ -51,7 +51,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
   - **When missed calls weren't texted back:** MCTB is published everywhere, so look at the workflow's trigger and conditions (read-only) and report back.
 
 ## Google & Web
-- **Run:** `check_google_web.py`, daily.
+- **On demand** `check_google_web.py`
   - `gbp_audit` and `site_check` refresh every 24 hours.
   - `nap_check` and `gsc_performance` refresh every 72 hours.
 - **What the output means:**
@@ -66,7 +66,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
   - A Google 403 means the profile isn't verified.
 
 ## Ads
-- **Run:** `check_ads.py`, daily.
+- **On demand** `check_ads.py`
 - **What the output means:**
   - New and interested leads in the Facebook Ads pipeline, plus ad leads that went quiet.
   - Ad-billing failures seen in Nik's inbox in the last 30 days.
@@ -74,7 +74,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
 - **What to do next:** hand leads to Sales with context, and flag billing failures to Doodle.
 
 ## Money & Inbox
-- **Run:** `check_money_inbox.py`, each morning.
+- **On demand** `check_money_inbox.py`
 - **What the output means:**
   - **Stripe:** live if `STRIPE_SECRET_KEY` is set; otherwise it uses the last export from the Stripe connector, with its age shown. Refresh the export with the connector.
   - **Billing flags:** unpaid or past-due accounts, trials converting within 7 days, cancellations, and subscriptions that don't match a client.
@@ -88,7 +88,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
   - Use `--overrides file.json` to correct individual emails.
 
 ## Ops & QA
-- **Run:** `check_ops_qa.py`, daily.
+- **On demand** `check_ops_qa.py`
 - **What it checks:**
   - Env keys that are missing (names only).
   - A GHL token missing for any client.
@@ -103,7 +103,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
   - Report broken access to Doodle, with the reason.
 
 ## Research
-- **Run:** `check_research.py`, weekly. It spends nothing.
+- **On demand** `check_research.py`
 - **What the output means:** clients with no tracked keywords, no search-volume data, or a map scan that is missing or older than 35 days. It also suggests `keyword_volumes` commands to run.
 - **What to do next:**
   - Paid runs need Doodle's OK, and `--max-cost` is mandatory.
@@ -112,7 +112,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
   - `map_grid.py --render file.json` re-draws the heatmap for free.
 
 ## SEO
-- **Run:** `check_seo.py`, weekly.
+- **On demand** `check_seo.py`
 - **What the output means:**
   - Map points where the client is in the top 3, from the latest scan.
   - Services on the profile below about 32, and fewer than 2 extra categories.
@@ -124,13 +124,6 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
   - Send Doodle one batched change list.
 
 ## Director (Doodle)
-- **Run:** `check_director.py`, morning and afternoon. Add `--max-age 12` and `--per-bot 3` to adjust it.
+- **On demand** `check_director.py`
 - **What it does:** re-runs any bot check whose digest is older than 12 hours, then prints the top items for each bot plus one next action each.
 - **What to do next:** decide, then delegate. Only decisions and urgent items go to Nik, batched together.
-
-## Needs Nik
-- **`STRIPE_SECRET_KEY`** (a restricted key, read-only) for live Stripe reads.
-- **`SUPABASE_CONNECTION_STRING`** (a read-only role is best) for live onboarding reads.
-- **GA4:** the box refresh token has no `analytics.readonly` scope. GA4 needs re-consent with that scope added.
-- **`PAGESPEED_API_KEY`:** a free Google Cloud key, because keyless PageSpeed has hit its daily quota.
-- **Search Console:** add the sites for Aziz, Daz, AEC and Tarbuck.

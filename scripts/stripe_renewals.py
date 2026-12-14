@@ -55,7 +55,8 @@ def main():
     ap.add_argument("--from-json")
     ap.add_argument("--customers-json")
     a = ap.parse_args()
-    key = os.environ.get("STRIPE_SECRET_KEY", "").strip()
+    from lib.common import stripe_key
+    key = stripe_key()
     if key and not a.from_json:
         subs, custs, source = stripe_list("subscriptions", key), stripe_list("customers", key), "stripe api"
     elif a.from_json:

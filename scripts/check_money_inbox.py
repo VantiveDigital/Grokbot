@@ -10,23 +10,29 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import clients  # noqa: E402
 from lib.checks import Digest, fresh, latest, run  # noqa: E402
-from lib.common import uk_today  # noqa: E402
+from lib.common import DATA, stripe_key, uk_today  # noqa: E402
 
-CONNECTOR = "/home/box/vantive/data/stripe_connector"
+CONNECTOR = os.path.join(DATA, "stripe_connector")
 
 
 def main():
     d = Digest("Money & Inbox")
     today = uk_today()
-    if os.environ.get("STRIPE_SECRET_KEY"):
-        s, age, _ = fresh("stripe_renewals", max_age_h=12, run_args=[])
-    else:
+    if stripe_key():
+        s, age, err = fresh("stripe_renewals", max_age_h=12, run_args=[])
+        if err or not s or age is None or age > 12:
+            d.need("Stripe refresh failed. Verify renewals before reporting revenue.")
+            s = None
+    elif os.path.isfile(os.path.join(CONNECTOR, "subscriptions.json")):
         s, age = latest("stripe_renewals")
         if s is None or age > 24:
             run("stripe_renewals.py", "--from-json", f"{CONNECTOR}/subscriptions.json", "--customers-json", f"{CONNECTOR}/customers.json")
             s, age = latest("stripe_renewals")
         src_age = (date.today() - date.fromtimestamp(os.path.getmtime(f"{CONNECTOR}/subscriptions.json"))).days
         d.note(f"Stripe from connector export ({src_age}d old); refresh via the Stripe connector or set STRIPE_SECRET_KEY")
+    else:
+        s = None
+        d.need("Stripe data missing. Check restricted access before reporting revenue.")
     if s:
         d.note(f"MRR active £{s['mrr_active_pence'] / 100:,.0f}, trialing £{s['mrr_trialing_pence'] / 100:,.0f}")
         for r in s["live"]:

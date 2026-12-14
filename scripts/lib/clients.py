@@ -5,7 +5,7 @@ from .common import CLIENTS_FILE
 
 
 def load_all():
-    with open(CLIENTS_FILE) as f:
+    with open(CLIENTS_FILE, encoding="utf-8-sig") as f:
         return json.load(f)["clients"]
 
 

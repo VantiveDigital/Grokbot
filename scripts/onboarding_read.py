@@ -73,7 +73,8 @@ def main():
     ap.add_argument("--from-json")
     ap.add_argument("--full", action="store_true", help="include the raw answers in the saved JSON")
     a = ap.parse_args()
-    dsn = os.environ.get("SUPABASE_CONNECTION_STRING", "").strip()
+    from lib.common import onboarding_url
+    dsn = onboarding_url()
     if a.from_json:
         rows, source = load_json(a.from_json), f"json {os.path.basename(a.from_json)}"
     elif dsn:

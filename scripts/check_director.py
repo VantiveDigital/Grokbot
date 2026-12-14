@@ -28,8 +28,8 @@ def main():
         if data is None or age > a.max_age:
             ok, out = run(f"{script}.py", timeout=1200)
             data, age = latest(script)
-            if not ok and data is None:
-                d.need(f"{bot}: check failed ({out[-1] if out else 'no output'})")
+            if not ok or data is None or age > a.max_age:
+                d.need(f"{bot}: check failed or no current digest. Verify before relying on results.")
                 continue
         att = data.get("attention", [])
         d.note(f"{bot}: {len(att)} item(s)") if False else None

@@ -17,6 +17,9 @@ def main():
     d = Digest("Client Care")
     rd, age, err = fresh("report_due", max_age_h=12, run_args=["--days", "7"])
     d.age("report_due", age)
+    if err or not rd or age is None or age > 12:
+        d.need("Report calendar unavailable or stale. Refresh before planning calls.")
+        rd = None
     for c in (rd or {}).get("clients", []):
         for x in c.get("due", []):
             what = "monthly report" if x["kind"] == "monthly_report" else "fortnightly text"
@@ -28,10 +31,19 @@ def main():
             d.need(f"{c['name']}: {what} due {x['weekday']} {x['date']}" + (f" ({'; '.join(warn)})" if warn else ""))
             if x["kind"] == "monthly_report" and not x.get("blocked"):
                 d.do(f"Build {c['name']}'s report: venv/bin/python scripts/monthly_report.py --client {c['client']} (draft only; Doodle sends)")
-    cs, cage, _ = fresh("client_stats", max_age_h=24 * 7, run_args=[])
+    cs, cage, problem = fresh("client_stats", max_age_h=24 * 7, run_args=[])
+    if problem or not cs or cage is None or cage > 168:
+        d.need("Weekly stats unavailable or stale. Check sources before calling.")
+        cs = None
     d.age("client_stats", cage)
     for c in (cs or {}).get("clients", []):
+        if c.get("source_errors") or (c.get("ghl") or {}).get("limits_hit"):
+            d.need(f"{c['name']}: incomplete data. Check sources before discussing results.")
+        if c.get("flags") or c.get("source_errors"):
+            d.do(f"Prepare Nik's call: python scripts/call_brief.py --client {c['client']}")
         for f in c.get("flags", []):
+            if (c.get("ghl") or {}).get("limits_hit") and f["kind"] in ("calls-down", "leads-down", "missed-not-texted"):
+                continue
             if f["severity"] in ("critical", "watch") and f["kind"] != "source-broken":
                 d.need(f"{c['name']}: {f['detail']}")
     if any("texted back" in x for x in d.attention):

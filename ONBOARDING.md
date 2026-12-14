@@ -1,0 +1,51 @@
+# VANTIVE | From submitted form to handover
+
+Working checklist agreed in principle with Nik, 14 December 2026. The Groundwork form stays. Normal delivery is 1–3 days when ready. Verification and existing domain access can extend this. Do not promise a fixed ranking date or change commercial terms.
+
+## Entry and ownership
+
+1. Nik closes the sale. Confirm the actual Stripe agreement, including any campaign exception. Keep Groundwork's existing form link, saved progress, completion acknowledgement, owner notification, drafts and approval queue.
+2. Begin setup on a **submitted** form with a submission time. Never start from an open, saved, queued, partial, cancelled or test form. The client retains ownership of Google, creates or claims the listing, verifies it and invites VANTIVE as Manager. No API creation.
+3. For automatic operation later, consume the successful submission once. Use the onboarding ID for the case and the client plus step for retries. Check for the same business in Stripe, GHL, Google and Groundwork before creating anything. Handle resubmission as reconciliation. Store progress and external references after each successful step. Stop if a write outcome is uncertain. Re-read before retrying. The local preview does not yet implement a durable queue or execute setup.
+4. Gather business details, service priorities and exclusions, towns, voice note, hours, forwarding number, domain, assets, logo, existing Google access, documents and optional past customers. Use the actual variant and completed steps from Groundwork. Do not require legacy job-fee fields for monthly clients. Check whether a Vercel demo was shared, including through WhatsApp. Ask Nik only if the design or commitments cannot be established.
+
+## Account setup and website shell
+
+- Use signed-in GHL agency browser control for the sub-account. Verify the current approved snapshot against Vantive Template before use. The working candidate is “Vantive - Trade Onboarding (from Template, Nov 2026)”. Never reload blindly or overwrite the older template. Set Europe/London, business details, integration and Groundwork location mapping.
+- **Clone the AI Studio site immediately** so forms, chat and notifications can be tested during setup. Reuse the shared preview's layout, calls to action and colours. Confirm the account, domain and widget before publishing. Keep unverified claims, example reviews and template tours off the site.
+- Populate Company Email, Company Address, Opening Hours and Lead Alert Number. Alerts initially go to Nik. Populate Company Phone when assigned and Google Reviews URL when verified. Check for blank or inherited values. Do not invite a GHL web user. Nik decides LeadConnector access.
+- Use the standard bot and workflows. Check the account's Enquiry Message mapping, including returning customers. Deploy live chat to the account's own widget and use the correct embed. Prefer chat only, no voice chooser. Confirm the knowledge base uses this business's website and examples. Store the actual job description. One summary triggers one opportunity and one alert.
+
+## Run the remaining work in parallel where possible
+
+**Phone.** Obtain approval for the number and cost. Use valid documents for the actual applicant. Where Nik is the appropriate applicant he can provide his approved documents through the provider's secure flow. No ID or statements in bot logs, notes or this repository. Nik handles identification fields, sign-ins and any required private upload or verification. Configure the approved UK mobile, name, recording settings, 20-second ring and initial forwarding to Nik. Update Company Phone and the website. Native missed-call replies must be off when the workflow owns them. Verify the immediate response and conditional four-hour reminder. Keep opt-outs effective. Review optional repeated footer settings only where permitted by the provider and applicable requirements.
+
+**Website.** Secure the approved domain and DNS without disrupting email. Finish service and area pages using client facts and the existing local research method. A unique, credible AI hero is fine where photography is weak. Use real customer work elsewhere where possible. Save the logo to the client folder. Test the exact public link on mobile.
+
+**Google.** Nik accepts the invitation from email and connects GHL to the correct Google profile, including Reputation and Social Planner. Resume only after checking the right business is connected. Preserve the listing type. Check categories, hours, description, website, accurate areas, attributes, approximately 30 real described services and genuine photos. Keep reports off for baseline work. Paid actions need approval. Defer changes to keyword targeting and grid selection.
+
+**Reviews.** Reputation handles requests. Configure Reviews AI with a seven-minute delay, British team voice, friendly concise replies, sensitive cases held and guardrails enabled. Keep both NFC and app-based requests available. No new reporting duties for the client. Only submit approved reactivation for genuine prior customers. Give a nearby competitor comparison and practical review target, without promising a position.
+
+**ZipNFC.** Check the full postal address, including unit and postcode, and confirm it is suitable for delivery. If incomplete, draft “We’re getting your tap-to-review card ready. What’s the full delivery address, including postcode, so we can get it posted to you?” Use the verified review link, correct name and tap-only artwork. Check for previous orders, prepare the order, show Nik the delivered cost, obtain approval and complete the authorised checkout or hand it to Nik. Record order reference, dispatch and receipt. Confirm the card works. Artwork alone is not a completed order.
+
+**Posts.** Prepare one original launch post with a client photo for approval around QA completion. This is additional to 12 posts repeating every six weeks on Tuesdays and Fridays at 09:00 UK. A regular post on the same day is fine. Confirm the launch post publishes once, then verify upcoming dates.
+
+## Release checks
+
+| Journey | Acceptance evidence |
+|---|---|
+| Form | Correct location, contact, job description, opportunity, confirmation and one complete alert. |
+| Chat | Opens directly. Correct business and phone. New and returning enquiries captured and routed once after the expected delay. |
+| Calls | Answered call forwards. Eligible missed call receives exactly one immediate text. Reply stops the appropriate reminder. No double sends. |
+| Reviews | Link opens the correct listing. One request path. Sensitive reviews held. Verify the first real auto-response later. |
+| Website and posts | Live domain, SSL, accurate claims, functional phone links and correctly connected posting account. |
+| Reporting | Correct account and baseline. No public baseline report. Verify billing cycle, monthly report and two-week check-in. Prevent overlap with other schedulers. |
+
+Use approved test recipients only. Record failures and leave test records for Nik. No blind changes to live workflows. Review link clicked, legacy review requests, job-completed and no-review-close workflows are candidates for retirement only after dependency and template tests. Keep Voice AI foundations dormant unless sold.
+
+## Final handover gate
+
+1. Nik confirms the client recognises the new number, understands forwarding and knows how to use LeadConnector. Supply the guide and explain NFC, app-based requests and their review target.
+2. On approval, route calls and Lead Alert Number to the client. Confirm actual receipt and verify the live site, Google connection and test evidence. Reconcile existing stage approvals before running any stage again.
+3. **The final setup change is the Google phone switch.** Only after all gates pass and Nik confirms readiness, preserve the existing client number as secondary and set the GHL number primary together. Stop if the existing number or listing is unclear. Read back both fields and check for pending review. Do not mark complete on a submitted change alone.
+4. Record the outcome and unresolved items. Retain monthly reports and fortnightly updates that show movement, work done and one practical review reminder. Do not require the client to maintain a pipeline.

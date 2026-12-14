@@ -6,14 +6,25 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-ROOT = "/home/box/vantive"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data")
 CLIENTS_FILE = os.path.join(ROOT, "clients.json")
 UK = ZoneInfo("Europe/London")
 
 SECRET_ENVS = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GBP_REFRESH_TOKEN", "DATAFORSEO_LOGIN",
                "DATAFORSEO_PASSWORD", "GHL_VANTIVE_PIT", "STRIPE_SECRET_KEY", "SUPABASE_CONNECTION_STRING"]
+SECRET_ENVS.extend(["STRIPE_RESTRICTED_KEY", "SUPABASE_READONLY_URL", "VERCEL_TOKEN",
+                    "META_ACCESS_TOKEN", "GODADDY_API_SECRET", "GODADDY_API_KEY",
+                    "OPENROUTER_API_KEY", "APIFY_API_TOKEN", "GROQ_API_KEY", "WAVESPEED_API_KEY", "KIE_API_KEY"])
 _EXTRA_SECRETS = []
+
+
+def stripe_key():
+    return os.getenv("STRIPE_RESTRICTED_KEY", "").strip() or os.getenv("STRIPE_SECRET_KEY", "").strip()
+
+
+def onboarding_url():
+    return os.getenv("SUPABASE_READONLY_URL", "").strip() or os.getenv("SUPABASE_CONNECTION_STRING", "").strip()
 
 
 def add_secret(value):
@@ -98,7 +109,7 @@ def save_json(script, slug, payload, day=None, ext="json"):
     payload.setdefault("_meta", {})
     payload["_meta"].update({"script": script, "client": slug, "generated_at": datetime.now(UK).isoformat(timespec="seconds")})
     text = redact(json.dumps(payload, indent=2, ensure_ascii=False, default=str))
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     return path
 
@@ -117,7 +128,7 @@ def latest_json(script, slug):
 
 
 def load_json(path):
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 

@@ -14,7 +14,7 @@ from datetime import datetime
 
 from .common import DATA, ROOT, UK, redact, save_json, uk_today
 
-PY = os.path.join(ROOT, "venv", "bin", "python")
+PY = sys.executable
 SCRIPTS = os.path.join(ROOT, "scripts")
 NEVER_RUN = {"map_grid.py", "keyword_volumes.py"}
 
@@ -26,7 +26,8 @@ def latest(script, slug="_all"):
         return None, None
     f = max(files, key=os.path.getmtime)
     try:
-        return json.load(open(f)), (time.time() - os.path.getmtime(f)) / 3600
+        with open(f, encoding="utf-8") as stream:
+            return json.load(stream), (time.time() - os.path.getmtime(f)) / 3600
     except Exception:
         return None, None
 
