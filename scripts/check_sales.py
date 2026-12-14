@@ -28,7 +28,7 @@ def main():
         d.need(f"Unread inbound {u['type'].replace('TYPE_', '').lower()} from {u['contact']} ({u['days_ago']}d ago)")
     if recent:
         d.need(f"{len(recent)} warm leads went quiet in the last 30 days: " + ", ".join(s['name'] for s in recent[:4]))
-        d.do("Chase the freshest quiet leads first; check their WhatsApp and GHL history, then draft a tailored text for Doodle")
+        d.do("Only review a changed decision or due promise using SALES.md. Silence alone requires no action.")
     if p.get("unread"):
         d.do("Call back / reply to unread inbound (draft only; Doodle decides)")
     if len(stale) - len(recent) > 0:

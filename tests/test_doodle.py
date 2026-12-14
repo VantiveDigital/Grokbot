@@ -55,3 +55,24 @@ class Doodle(unittest.TestCase):
         self.assertIsNone(candidate(dict(row, contact_hold=True), NOW))
         self.assertTrue(candidate(row, NOW)['check'].startswith('Owner review only'))
         self.assertIsNone(candidate(dict(row, manual_state='won'), NOW))
+
+    def test_doodle_sales_routes(self):
+        row = dict(ref='c', callback=NOW.date(), last_call=NOW)
+        self.assertIsNone(candidate(dict(row, won=True), NOW))
+        self.assertIsNone(candidate(dict(row, stage='Not Interested'), NOW))
+        for phrase, route in [('promised a revised draft','work'), ('After Christmas','hold'),
+                              ('Sent WhatsApp update','owner'), ('Speak with partner','review')]:
+            result = candidate(dict(row, context=phrase), NOW)
+            self.assertEqual(result['route'], route)
+            self.assertTrue(result['attempted_since_due'])
+            self.assertNotIn(phrase, str(result))
+
+    def test_win_lookup(self):
+        from unittest.mock import patch
+        from morning_calls import won_contacts
+        with patch('lib.ghl.Ghl') as api:
+            api.return_value.get.return_value = {'opportunities':[dict(contactId='x',status='won')]}
+            self.assertEqual(won_contacts(), {'x'})
+            api.return_value.get.return_value = {'opportunities':[dict(contactId='x',status='open')]}
+            with self.assertRaises(ValueError):
+                won_contacts()

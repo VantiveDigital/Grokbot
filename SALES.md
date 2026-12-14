@@ -1,5 +1,13 @@
 # VANTIVE sales decisions | 14 December 2026
 
+## December release
+
+Confirm Groundwork release 2026-12-14-v1 or its successor. Groundwork keeps the existing appointment and sales routes. It pauses generic booking prompts after a meaningful call, owner text, demo or open owner commitment. It checks for wins, missing history and stale activity. It does not read private WhatsApp chats or directly verify Stripe. Phone notes, pipeline status and tagged purchases can lag. Do not take over an inbound sender or add a second timer.
+
+Use the existing weekday morning pass. The morning script reads up to eight recent summaries privately and returns hints. If wins_verified is false, reconcile in GHL before briefing. Recheck Stripe and available WhatsApp for handoffs. Keep route=hold out of calls. For owner, resolve terms, signup and latest owner activity privately. For work, verify what VANTIVE owes. For review, find a concrete reason before recommending contact. An attempt since the due date needs its outcome checked. A future slot should not be chased. Check current evidence over older keyword matches. Do not forward the raw candidate list.
+
+Return one short bullet per decision to Nik through Doodle. Separate calls from work owed. Keep only name, reason and next move. Example, “Roofing • previous supplier failed • ask which jobs were missing.” Suppress repeats when there is no change. Record evidence in existing private GHL context only under the normal permissions.
+
 Doodle and Sales read this before the morning list, a draft review or a changed inbound. Use AGENTS.md and RUNBOOK.md for permissions and routing. Internal review only until cutover. No deployments, backlog replays or new campaigns. Customer details stay in approved systems.
 
 ## Decide once per person
