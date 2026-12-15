@@ -211,6 +211,8 @@ def brief_markdown(result, preview):
         out += ["", "## Catalogue contradictions", *[f"- {c}" for c in result["catalogue"]["contradictions"]]]
     if result["gaps"]:
         out += ["", "## Gaps", *[f"- {g}" for g in result["gaps"]]]
+    if result.get("input_notes"):
+        out += ["", "## Notes from the saved files", *[f"- {n}" for n in result["input_notes"]]]
     if preview and preview.get("text"):
         out += ["", "## Client preview (draft, not sent)", "", preview["text"]]
     return "\n".join(out) + "\n"

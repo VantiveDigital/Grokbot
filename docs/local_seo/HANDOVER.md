@@ -1,11 +1,12 @@
 # Handover to Codex: local SEO engine
 
-Release candidate `0.1.0-rc1`, 15 December 2026. Built from the 14 December specification. **Stop here for your audit.**
+Release candidate `0.1.0-rc2`, 15 December 2026. Built from the 14 December specification. **Stop here for your audit.**
 Nothing is deployed, scheduled, pushed, spent or sent.
 
 ## What to check out
 
-- Branch `claude/local-seo-engine`, local only. The candidate is the commit that adds this file.
+- Branch `claude/local-seo-engine`, local only. Two commits: `250bd16` is the engine, the next one
+  adds the case builder.
 - Parent `bab4448`, the tip of `claude/client-success-pilot`. That parallel build is not mine and is not on `main`.
 - The spec says `main` was at `2fa41d9`. I found `origin/main` at `409bc62` and `2fa41d9` on `origin/scripts-toolkit`.
   So this branch carries the Client Success commits too. Decide the merge order first.
@@ -13,11 +14,14 @@ Nothing is deployed, scheduled, pushed, spent or sent.
 | Added | |
 |---|---|
 | `scripts/local_seo.py` | Command line |
-| `scripts/lib/local_seo/` | Engine: adapters, identity, terms, geometry, planner, collect, ledger, compare, competitors, actions, export, schemas, examples, config, util, engine |
-| `tests/test_local_seo.py`, `tests/fixtures/seo/` | Tests, synthetic cases, generator `make_fixtures.py` |
+| `scripts/lib/local_seo/` | Engine: adapters, identity, terms, geometry, planner, collect, ledger, compare, competitors, actions, export, casebuild, schemas, examples, config, util, engine |
+| `tests/test_local_seo.py`, `tests/test_local_seo_build.py`, `tests/fixtures/seo/` | Tests, synthetic cases, generator `make_fixtures.py` |
 | `docs/local_seo/` | README, evidence, this file, 24 schema files |
 
-Changed: one pointer each in `TOOLKIT.md` and `scripts/README.md`. No existing script was edited.
+Changed: one pointer each in `TOOLKIT.md` and `scripts/README.md`, and one existing script, `collect_evidence.py`. It now
+also saves each scan point's row, column, no-result flag and top three rivals, the failed lookup count, the grid points
+and the onboarding services and towns. Nothing was removed. The files grow, and they now hold grid coordinates, so they
+must stay in the private folder.
 New dependencies: none.
 
 ## Repeat the checks
@@ -25,13 +29,14 @@ New dependencies: none.
 ```
 python -m unittest discover -s tests
 python -m unittest tests.test_local_seo -v
-python tests/fixtures/seo/make_fixtures.py        # must leave git status unchanged
+python tests/fixtures/seo/make_fixtures.py        # then "git diff" must show no content change
 python scripts/local_seo.py plan --client demo --offline
 python scripts/local_seo.py replay --fixture tests/fixtures/seo/roofing
 python scripts/local_seo.py replay --fixture tests/fixtures/seo/removals
 ```
 
-Result on Windows, Python 3.14.2: **99 tests pass** (59 already on the branch, 40 new). Not run on the Linux box.
+Result on Windows, Python 3.14.2: **120 tests pass** (59 already on the branch, 40 for the engine, 21
+for the case builder). Not run on the Linux box.
 The roofing replay exits 3. The removals replay exits 1 on purpose: one case is unreadable and one is held.
 
 | Spec section 17 | Test |
@@ -63,6 +68,24 @@ Two real clients, a removals firm and a roofer, from read-only Groundwork querie
 Two inputs were assumed. Scan times were not exported, so each is set to midday UTC on the real date. Search aliases for
 the services were written by me from the saved service names. Identity rests on the Groundwork client and location ids and
 the place ID; phone, domain and cid were not included.
+
+## Case builder
+
+`local_seo.py build` turns saved toolkit files into case files. [README.md](README.md) lists what it reads and how unclear
+data is treated. What was checked:
+
+- 21 tests on fictional files, which go through the real collector function where they can. Breaking eight of the
+  safety rules on purpose made the tests fail each time.
+- Both pilots' scans and forms were put into the collector's layout and built again. All six terms gave the same hits,
+  valid points and changes as the hand-built cases.
+- The new scan and grid queries ran read-only against the live database and returned full grids.
+
+What was not checked: `collect_evidence.py` itself has not been run since the edit, and `build` has not met a real
+`clients.json` or real saved files. Those are on the Linux box. Do that first, for one client, and read the notes.
+
+**It chose a different anchor for the removals firm:** "house removals" in its town, where the hand-built case chose the
+plain trade search. The hand-built case had search aliases I wrote; the builder will not invent them. It names the
+tracked searches it could not match, so adding them to the notes file settles it.
 
 ## Compared with the existing code
 
@@ -119,9 +142,6 @@ again. That errs safe, but needs a reset rule before live use.
 
 ## Not built
 
-- **An adapter from saved toolkit files to a case file.** `adapters.py` reads the bundle, not `data/gbp_reviews/` and
-  the rest. Without it every case is put together by hand. This is the main job before a shadow run, and the spec's
-  "read cached records" is only partly met until then.
 - Live collection and GHL writes: both raise.
 - Extending Groundwork's trial records. The experiment contract exists in Python only.
 - Reading the new output into the monthly report.
@@ -130,8 +150,10 @@ again. That errs safe, but needs a reset rule before live use.
 
 - **New baseline.** Old and new scans cannot be compared, so every client restarts at a starting measurement.
 - **Numbers may fall.** Stricter matching and no Maps fill-in can lower counts with no real change. Tell Nik first.
-- **Alias gap.** The same client can have different slugs in the registry and Groundwork. `collect_evidence.py` joins by
-  slug and would miss them. Join on the Groundwork id.
+- **Two slugs.** The same client can have different slugs in the registry and Groundwork. `build` joins on the Google
+  profile id, so this is safe, but `collect_evidence.py` must be given the Groundwork slug.
+- **Old evidence files.** Those saved before this change have no point positions. `build` says so and leaves their scans
+  out until the collector is run again.
 - **Two scanners.** Groundwork still scans on its own cycle. Pick one owner before any paid run.
 
 ## For Nik to decide

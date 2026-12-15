@@ -50,7 +50,7 @@ def classify(text, services, zones, brands, known_places):
         out["branded"], out["intent"] = True, "branded"
     alias_map = {}
     for s in services:
-        for a in [s["name"], *s.get("aliases", [])]:
+        for a in [s["name"], *s.get("aliases", []), *s.get("match_only", [])]:
             alias_map[norm_text(a)] = s["service_id"]
     alias = _find_phrase(t, list(alias_map))
     if alias:

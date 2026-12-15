@@ -5,17 +5,19 @@ read under. A declared id that disagrees with the registry is a conflict and hol
 account only. A source that shares no strong id with the registry is left out as
 unverified. Portfolio checks stop two tenants claiming the same strong id.
 """
-from .util import norm_domain
+from .util import norm_domain, norm_text
 
 STRONG = ("groundwork_client_id", "groundwork_location_id", "gbp_location_id", "place_id", "cid")
-WEAK = ("domain", "ghl_location_id")
+WEAK = ("domain", "ghl_location_id", "main_town")
 # Sources keyed by something other than a profile: a weak id is enough when it is the source's own key.
-SOURCE_KEYS = {"search_console": ("domain",), "ghl": ("ghl_location_id",)}
+SOURCE_KEYS = {"search_console": ("domain",), "ghl": ("ghl_location_id",),
+               "volumes": ("main_town",)}  # search volume is a fact about a town, not a client
 
 
 def registry_ids(reg):
     ids = {k: reg.get(k) or None for k in STRONG + WEAK}
     ids["domain"] = norm_domain(reg.get("domain") or reg.get("website"))
+    ids["main_town"] = norm_text(reg.get("main_town")) or None
     ids["place_id"] = reg.get("place_id") or reg.get("google_place_id") or None
     return ids
 
@@ -29,7 +31,7 @@ def check_source(reg_ids, name, declared):
         if v in (None, ""):
             continue
         mine = reg_ids.get(k)
-        v = norm_domain(v) if k == "domain" else v
+        v = norm_domain(v) if k == "domain" else norm_text(v) if k == "main_town" else v
         if mine is None:
             continue
         if v != mine:

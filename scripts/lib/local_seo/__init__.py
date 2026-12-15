@@ -5,4 +5,4 @@ Live collection sits behind a disabled adapter (collect.LiveCollector).
 See docs/local_seo/README.md for the interface, contracts and limits.
 """
 SCHEMA_VERSION = "local_seo/1"
-ENGINE_VERSION = "0.1.0-rc1"
+ENGINE_VERSION = "0.1.0-rc2"

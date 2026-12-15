@@ -59,7 +59,8 @@ def _observations(run, grid, series, target, schema_version, tenant, location_id
     failed = run.get("failed_points")
     for p in run.get("points") or []:
         if run.get("method") == "legacy":
-            o = collect.legacy_point(p.get("position"), p.get("no_results", False), failed)
+            o = collect.legacy_point(p.get("position"), p.get("no_results", False),
+                                     1 if p.get("error") else failed)
             o["pack_entries"] = [{"rank": c.get("rank"), "title": c.get("title"), "place_id": c.get("placeId"),
                                   "cid": None, "domain": c.get("domain"), "reviews": c.get("votes"),
                                   "rating": c.get("rating")} for c in p.get("competitors") or []]
@@ -91,7 +92,8 @@ def run_case(case, as_of, cfg, previous=None, approval=None, collisions=None):
     tenant, location_id = ident["tenant"], ident["location_id"]
     result = {"schema_version": SCHEMA_VERSION, "engine_version": ENGINE_VERSION, "tenant": tenant,
               "location_id": location_id, "as_of": iso(now), "as_of_date": london_date(now), "identity": ident,
-              "gaps": [], "status": "complete", "degraded": []}
+              "gaps": [], "status": "complete", "degraded": [],
+              "input_notes": list((case.get("build") or {}).get("notes") or [])}
     if ident["held"]:
         result["status"] = "held"
         result["gaps"] = ident["conflicts"]

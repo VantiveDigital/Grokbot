@@ -44,9 +44,16 @@ where c.slug = any(%s) or (%s and c.status in ('active','setting_up'))
 order by c.slug
 """
 SCANS_SQL = """
-select s.id::text as scan, s.created_at as at, s.grid_generation, k.term, p.position, p.competitors
+select s.id::text as scan, s.created_at as at, s.completed_at, s.grid_generation, k.term, p.position, p.competitors,
+       p.no_results, g.row, g.col,
+       case when s.request_count between 0 and s.keyword_count * s.point_count
+            then s.keyword_count * s.point_count - s.request_count end as failed_points
 from rank_scans s join rank_snapshots p on p.scan_id=s.id join keywords k on k.id=p.keyword_id
+join grid_points g on g.id=p.grid_point_id
 where s.location_id=%s::uuid and s.status='complete' order by s.created_at
+"""
+GRIDS_SQL = """
+select generation, row, col, lat, lng, town from grid_points where location_id=%s::uuid order by generation, row, col
 """
 ACTIVITY_SQL = """
 select kind, summary, occurred_at, detail->>'messageId' as message_id
@@ -86,8 +93,17 @@ def groundwork(cur, c):
     for r in rows(cur, SCANS_SQL, (c["location_id"],)):
         s = scans.setdefault(r["scan"], {"at": r["at"].isoformat(), "grid_generation": r["grid_generation"],
                                         "size": c["grid_size"], "radius_km": float(c["grid_radius_km"] or 0),
-                                        "centre": f"{c['lat']},{c['lng']}", "provider": "dataforseo", "terms": {}})
-        s["terms"].setdefault(r["term"], []).append({"position": r["position"]})
+                                        "centre": f"{c['lat']},{c['lng']}", "provider": "dataforseo", "terms": {},
+                                        "scan": r["scan"], "failed_points": r["failed_points"],
+                                        "completed_at": r["completed_at"].isoformat() if r["completed_at"] else None})
+        s["terms"].setdefault(r["term"], []).append({
+            "position": r["position"], "row": r["row"], "col": r["col"], "no_results": r["no_results"],
+            "competitors": [{k: x.get(k) for k in ("rank", "title", "placeId", "domain", "votes", "rating")}
+                            for x in r["competitors"] or [] if (x.get("rank") or 99) <= 3]})
+    grids = {}
+    for r in rows(cur, GRIDS_SQL, (c["location_id"],)):
+        grids.setdefault(str(r["generation"]), []).append({"row": r["row"], "col": r["col"], "lat": float(r["lat"]),
+                                                           "lng": float(r["lng"]), "town": r["town"]})
     ordered = sorted(scans.values(), key=lambda s: s["at"])
     latest_scan = max(scans, key=lambda k: scans[k]["at"]) if scans else None
     for r in rows(cur, SCANS_SQL, (c["location_id"],)):
@@ -114,8 +130,12 @@ def groundwork(cur, c):
     if c["website_url"]:
         done.append("website built")
     answers = c["answers"] or {}
+    asked = answers.get("services") or {}
+    onboarding = {"services": [{"name": i["name"], "status": i.get("status")} for i in asked.get("items") or [] if i.get("name")],
+                  "avoid": bool((asked.get("avoid") or "").strip()),
+                  "towns": (answers.get("areas") or {}).get("towns") or []} if answers else None
     return {
-        "client_id": c["client_id"], "scans": ordered, "work_done": done, "trends": trends,
+        "client_id": c["client_id"], "scans": ordered, "grids": grids, "onboarding": onboarding, "work_done": done, "trends": trends,
         "third_place_typical": third[len(third) // 2] if third else None,
         "platforms_given": [p["name"] for p in (answers.get("why") or {}).get("platforms", [])
                             if p.get("link") or p.get("reviews")],

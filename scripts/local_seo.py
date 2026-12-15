@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local SEO intelligence engine, offline release candidate. No network, no spend, no sending.
 
+  python scripts/local_seo.py build     --client SLUG | --all [--cases DIR]   (saved toolkit files to case files)
   python scripts/local_seo.py plan      --case PATH | --client SLUG|demo [--as-of ISO]
   python scripts/local_seo.py compare   --case PATH | --client SLUG [--as-of ISO]
   python scripts/local_seo.py brief     --case PATH | --client SLUG [--as-of ISO] [--no-save]
@@ -23,9 +24,10 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import clients  # noqa: E402
 from lib.common import DATA, ROOT, redact  # noqa: E402
 from lib.local_seo import config as cfgmod  # noqa: E402
-from lib.local_seo import adapters, engine, export, identity  # noqa: E402
+from lib.local_seo import adapters, casebuild, engine, export, identity  # noqa: E402
 from lib.local_seo.util import EngineError, code_revision, iso  # noqa: E402
 
 CASES = os.path.join(DATA, "local_seo_cases")
@@ -131,11 +133,28 @@ def iter_cases(directory):
                   if os.path.exists(os.path.join(directory, d, "case.json")))
 
 
+def build_cases(a, cfg):
+    if bool(a.client) == a.all:
+        raise EngineError("pass --client SLUG or --all")
+    now, rows = a.as_of or iso(datetime.now(timezone.utc)), []
+    for c in clients.active() if a.all else [clients.get(a.client)]:
+        try:
+            case = casebuild.build(c, DATA, now, cfg)
+            casebuild.write(case, a.cases)
+            rows.append({"client": c["slug"], "status": "built", "sources": sorted(case["sources"]),
+                         "files_read": len(case["build"]["inputs"]), "notes": case["build"]["notes"]})
+        except Exception as exc:  # one failed client never hides the rest
+            rows.append({"client": c["slug"], "status": "failed", "error": redact(f"{type(exc).__name__}: {exc}")[:200]})
+    print(json.dumps({"cases": rows}, indent=2))
+    return 1 if not rows or any(r["status"] == "failed" for r in rows) else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["plan", "compare", "brief", "replay", "portfolio", "care-items"])
+    ap.add_argument("command", choices=["build", "plan", "compare", "brief", "replay", "portfolio", "care-items"])
     ap.add_argument("--case")
     ap.add_argument("--client")
+    ap.add_argument("--all", action="store_true", help="build: every active client")
     ap.add_argument("--fixture")
     ap.add_argument("--cases", default=CASES)
     ap.add_argument("--store", help="results folder (default: private data/local_seo; replay uses a temporary one)")
@@ -147,6 +166,8 @@ def main(argv=None):
     try:
         cfg = load_cfg(a.config)
         with no_network():
+            if a.command == "build":
+                return build_cases(a, cfg)
             if a.command in ("plan", "compare", "brief"):
                 path = case_path(a)
                 demo = path == DEMO
