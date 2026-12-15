@@ -58,6 +58,10 @@ def shadow(case, identity, book, signed):
     for e in case.get("platform_events") or []:
         sent.setdefault(unit(identity, e["contact"]), []).append(e)
     tenant = case.get("location") or "vantive"
+    src = case.get("sources") or {}
+    stage_src = src.get("stages") or {}
+    looked = lambda n: bool(stage_src.get("complete")) and n in (stage_src.get("covers") or [n])  # noqa: E731
+    ledger_known = bool((src.get("ledger") or {}).get("complete"))
     rows = []
     for key in sorted(set(stages) | set(sent) | {("business", b) for b in book["service_payments"] if b}):
         st, pays = stages.get(key, []), book["service_payments"].get(key[1], [])
@@ -83,18 +87,20 @@ def shadow(case, identity, book, signed):
                 elif booked:
                     category, reason = "booking_only", "a booking shows an appointment, not fit"
                 else:
-                    category, reason = "no_evidence", "no fit evidence on file"
+                    category, reason = ("no_evidence", "no fit evidence on file") if looked("booked") and looked("fit_good") else ("not_checked", "bookings or ratings are not in this snapshot")
             elif name == "first_service_payment":
                 if name in cand and _before({"occurred_at": cand[name][0]}, at):
                     category, reason = "supported", "a service payment had settled"
                 elif name in cand:
                     category, reason = "sent_before_payment", "sent at signup, the payment came later"
+                elif not ledger_known:
+                    category, reason = "not_checked", "payment records are not in this snapshot"
                 elif key[1] in signed:
                     category, reason = "signup_not_payment", "signed, with no settled service payment"
                 else:
                     category, reason = "no_evidence", "no signup or payment on file"
             else:
-                category, reason = ("supported", "two-way conversation on file") if name in cand else ("no_evidence", "no conversation on file")
+                category, reason = ("supported", "two-way conversation on file") if name in cand else ("no_evidence", "no conversation on file") if looked("conversation") else ("not_checked", "conversations are not in this snapshot")
             seen.add(name)
             rows.append({"ref": key[1], "old_event": e["event"], "sent_at": e["sent_at"],
                          "proposed_milestone": name if name in cand else ("signup" if category == "signup_not_payment" else None),

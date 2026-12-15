@@ -16,7 +16,7 @@ python -m unittest tests.test_acquisition -v
 python scripts/acquisition.py replay --fixture tests/fixtures/acquisition     # exit 3, "stable": true
 ```
 
-Result on Windows, Python 3.14.2: 188 tests pass, 120 already on the branch and 68 new. Not run on the Linux box.
+Result on Windows, Python 3.14.2: 189 tests pass, 120 already on the branch and 69 new. Not run on the Linux box.
 I also broke the code on purpose in 19 places on a throwaway copy. The tests caught 18. The miss, a signup cancelled before paying, now has a test.
 
 | Section 24 and 25 | Test |
@@ -78,7 +78,8 @@ meta_events "Purchase" is read by funnel.ts, sales-decision.ts (stops sales text
 4. A batch is recorded as sent in full even when Meta reports fewer received. The won search reads 100 results and does not page.
 5. `meta_insights_daily` has no account column. `lead_ratings` keeps the current rating only, so past ratings cannot be rebuilt.
 
-**Do first, before changing what `Purchase` means:** give signed clients their own recorded fact and move the sales-text stop onto it. Otherwise clients could be texted as leads.
+**Do first, before changing what `Purchase` means:** give signed clients their own recorded fact. The sales-text stop (`sales-decision.ts`) also checks
+client records, submitted onboarding forms, active bookings and Won in GHL, so `Purchase` is one layer of several, but the Bridge and `pilot_checks.py` count on it too.
 
 ## Status
 
@@ -86,9 +87,10 @@ meta_events "Purchase" is read by funnel.ts, sales-decision.ts (stops sales text
 |---|---|
 | Identity, attribution, funnel, cash, cohorts, decision, test cards, offer sums | Tested offline |
 | Spend and day-by-day form reconciliation | Verified by read-only evidence |
-| Shadow events and the two qualification rules | Tested offline. **Blocked** on real data: no per-person export |
-| The five signup cases, fit, speed to call, cost per client | **Blocked** for the same reason |
-| `acquisition_snapshot.py` | Tested with a fake database only. Needs a read-only role in `SUPABASE_READONLY_URL` |
+| Shadow events and the two qualification rules | Tested offline. Qualified events verified on real records by one read-only look. Payments and conversations not loaded |
+| The five signup cases | Order of enquiry, booking, rating, signup and event verified by the same look. Payment dates **blocked** |
+| Confirmed fit, cost per client | **Blocked**: no good rating or payment export exists for this group |
+| `acquisition_snapshot.py` | Tested with a fake database only. Needs a read-only role in `SUPABASE_READONLY_URL`. Groundwork's own login is the `postgres` role, so do not reuse it |
 | Ad recorded per enquiry ([CAPTURE.md](CAPTURE.md)), `wake.py ops` use | Awaiting activation |
 
 Also open: browser time of first visit, placement and edit history of each ad, and whether a Meta form's lead id reaches GHL. The linked Meta and Stripe pages were not re-read, as no event or payment integration is proposed.
