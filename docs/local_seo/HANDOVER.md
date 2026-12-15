@@ -167,3 +167,16 @@ again. That errs safe, but needs a reset rule before live use.
 | Is the chosen anchor right for the removals firm? | Scoring picked a different term from the plain trade choice |
 | May clients see maps from old scans? | No |
 | Is a paid baseline worth it? At planning rates, $0.78 and $1.08 for the two pilots, worst case | Not approved |
+
+## Groundwork report map, 15 December 2026
+
+Groundwork branch `feat/local-report-view` (live since 15 Dec 2026, `dpl_4yfZMMej`) changes how saved positions are read. Full notes, checks
+and rollback are in its `docs/report-map-release-a.md`.
+
+- A saved position of 1 to 3 is Google Search. 4 or more is Google Maps floored to 4; the real Maps order is `target.rank`.
+  Scans started before 27 Sep 2026 00:50 UTC are Maps only. Never average the two.
+- `collect_evidence.py` exports `position` without `target`, so its 4s cannot be read as a Maps order. Not changed here.
+- `scripts/lib/report.py` still says "you're 4th on Google Maps" from that position. It is not the sender, but do not reuse
+  its map wording until it reads `target.rank`.
+- New scans also carry `rank_snapshots.observation`.
+- Checked here: `python -m unittest discover -s tests`, 292 pass. Only this section was added.

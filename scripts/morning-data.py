@@ -8,7 +8,8 @@ Usage:
          (default: last run time in the state file, else 24h ago)
 --days   lookback for conversations in section 1 (default 14)
 
-Only GET requests are made (plus POST /contacts/search, which is a read).
+The GHL list uses GET and POST /contacts/search. The default scheduled run
+also appends a private read-only intelligence check after printing the list.
 The token is read from env GHL_VANTIVE_PIT and is never printed or written.
 """
 import argparse
@@ -566,7 +567,15 @@ def main():
             gap(f"last-run file: {e}")
     out.append(f"== 6. GAPS == " + ("; ".join(GAPS) if GAPS else "none"))
     out.append(f"(runtime {time.time() - START:.1f}s, last-run file {saved})")
-    print(redact("\n".join(out)))
+    print(redact("\n".join(out)), flush=True)
+    if not a.no_save and not a.since and os.getenv("VANTIVE_SKIP_INTELLIGENCE") != "1":
+        import subprocess
+        try:
+            check = subprocess.run([sys.executable, str(_p.Path(__file__).with_name("doodle_pass.py"))],
+                                   timeout=240, capture_output=True, check=True, text=True)
+            print("== 7. INTERNAL ONLY == " + check.stdout.strip())
+        except Exception as exc:
+            print("== 7. INTERNAL ONLY == Checks incomplete", type(exc).__name__)
     return 0
 
 

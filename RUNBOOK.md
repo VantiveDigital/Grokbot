@@ -1,5 +1,7 @@
 # Grokbot restart and low-cost routines
 
+**15 December update** Read [LIVE.md](LIVE.md) first for current morning checks and restart verification. It supersedes the proposed schedule below.
+
 Read [AGENTS.md](AGENTS.md) first. These are proposed host settings. Publishing the repo starts nothing. No script here supplies an internet-facing endpoint, runs a model, controls a Grok schedule or sends sales texts.
 
 ## Tuesday checks

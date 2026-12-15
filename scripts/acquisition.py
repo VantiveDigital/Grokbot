@@ -124,7 +124,7 @@ def run(a):
     elif a.command == "shadow-events":
         show({"status": result["status"], "known_before": result["known_before"], **events})
     elif a.command == "ops-items":
-        show(decision.ops_items(result))
+        show(dict(decision.ops_items(result), gaps=result["decision"]["missing_inputs"]))
         return 0
     else:
         man, saved = (None, None) if a.no_save else save(case, result, events, cfg, a.store or HOME)

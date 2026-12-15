@@ -1,5 +1,7 @@
 # VANTIVE | Start here, Grokbot
 
+**15 December update** Read [LIVE.md](LIVE.md) first for current morning checks and restart verification. It supersedes the proposed schedule below.
+
 **Before any sales review or morning briefing**, Doodle and Sales must apply [SALES.md](SALES.md). Reconcile recent GHL wins and Stripe trials even if Groundwork still shows a lead. No new sending permissions.
 
 **Every onboarding start or resume** — Doodle and Onboarding must read [ONBOARDING.md](ONBOARDING.md) and [RC1.md](RC1.md) before setup. The current test candidate is **Vantive - Trade Onboarding - Dec 2026 RC1**, v1 from Vantive Template. November is rollback only. The library was verified. A clean import and end-to-end tests remain outstanding. Do not roll out to clients or change an existing location on this instruction alone. Include the version, location match, QA evidence, gaps and next owner in each private handoff. Only Doodle escalates to Nik.

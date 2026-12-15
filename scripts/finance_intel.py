@@ -101,7 +101,7 @@ def run(a):
     result = engine.run(case, cfg, cutoff(a.as_of) or case["default_as_of"], cutoff(a.occurred_before), previous_rows(a))
     done = result["status"] == "complete"
     if a.command == "ops-items":
-        show(engine.ops_items(result))
+        show(dict(engine.ops_items(result), gaps=[k for k,v in result["sections"].items() if v["status"] != "complete"]))
         return 0
     if a.command == "forecast":
         show({"status": "complete" if not result["cash"]["blockers"] else "partial", "known_before": result["known_before"], "cash": result["cash"], "growth": result["growth"],

@@ -1,5 +1,7 @@
 # VANTIVE | Grokbot
 
+**15 December update** Read [LIVE.md](LIVE.md) first for current morning checks and restart verification. It supersedes the proposed schedule below.
+
 **Tuesday restart** — read [SALES.md](SALES.md) and [RUNBOOK.md](RUNBOOK.md) before any sales action. Groundwork owns scheduled follow-ups. Never replay the pause or duplicate a live sender.
 
 Onboarding starts with [AGENTS.md](AGENTS.md), [ONBOARDING.md](ONBOARDING.md) and the [December RC1 installation and test sheet](RC1.md). Read these on every resumed case too.

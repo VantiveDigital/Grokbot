@@ -99,11 +99,15 @@ def main(argv=None):
         print("SUPABASE_READONLY_URL is not set. No other connection is used.", file=sys.stderr)
         return 1
     try:
-        import psycopg2
-        conn = psycopg2.connect(url, connect_timeout=15, sslmode="require", options="-c default_transaction_read_only=on -c statement_timeout=20000")
         try:
-            conn.set_session(readonly=True, isolation_level="REPEATABLE READ")
-            rows, end = read(conn.cursor(), a.first, a.last)
+            import psycopg as pg
+        except ImportError:
+            import psycopg2 as pg
+        conn = pg.connect(url, connect_timeout=15, sslmode="require", options="-c default_transaction_read_only=on -c statement_timeout=20000")
+        try:
+            cur = conn.cursor()
+            cur.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+            rows, end = read(cur, a.first, a.last)
         finally:
             conn.close()
         now = datetime.now(timezone.utc)
