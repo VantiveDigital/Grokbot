@@ -171,7 +171,9 @@ class Case7Maps(unittest.TestCase):
         r = build()
         self.assertEqual(r["maps"][0]["now"]["top3"], 1)
         text = drafts.monthly_draft(r, "Sam")[0]
-        self.assertIn("top 3 at 1 of those spots", text)
+        self.assertIn("from 49 places around Sampletown", text)
+        self.assertIn("At one of those places, you were among the first three businesses shown.", text)
+        self.assertNotIn("/49", text)
 
 
 class Case8Handoff(unittest.TestCase):

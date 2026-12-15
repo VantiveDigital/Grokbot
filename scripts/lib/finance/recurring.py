@@ -65,7 +65,9 @@ def summary(view, rows, invoices):
     for i in invoices:
         sub, dated = i.get("subscription"), i.get("service_from") and i.get("service_to")
         periods = periods or bool(sub and dated)
-        if not sub or not (i.get("paid_minor") or 0) > 0 or i.get("offline"):
+        if (not sub or i.get("state") != "paid" or i.get("other_currency") or i.get("offline")
+                or (i.get("paid_minor") or 0) <= 0 or i.get("remaining_minor") not in (0, None)
+                or i.get("refunded_minor")):
             continue
         if i.get("latest"):
             paid.add(sub)
@@ -81,7 +83,11 @@ def summary(view, rows, invoices):
            "active_accounts": len({r["account"] for r in rows if active(r)}), "active_plans": len({r["subscription"] for r in rows if active(r)}),
            "trial_plans": len({r["subscription"] for r in rows if r["group"] == "trial"}),
            "unpriced": [f"{r['subscription']}/{r['item']}: {r['reason']}" for r in unknown]}
-    out["provider_reference_minor"] = out["active_known_minor"] + out["past_due_minor"]  # Stripe's published rule, before its settings
+    for group, metric in (("trial", "trial_minor"), ("past_due", "past_due_minor")):
+        if any(r["group"] == group for r in unknown):
+            out[metric] = None
+    out["provider_reference_minor"] = (None if out["active_minor"] is None or out["past_due_minor"] is None
+                                       else out["active_minor"] + out["past_due_minor"])
     return out
 
 

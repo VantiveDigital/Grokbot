@@ -34,10 +34,13 @@ def map_line(m, area):
 
 
 def best_map(maps):
-    """One selected example: the biggest honest gain, else the first compared term."""
+    """Match the report order. Compare reach only after top-three coverage."""
     usable = [m for m in maps if m["now"]]
-    gain = lambda m: (m["now"]["found"] - m["before"]["found"]) if m["before"] else 0
-    return max(usable, key=gain) if usable else None
+    def score(m):
+        now, before = m["now"], m["before"] or m["now"]
+        return (now["top3"] / now["valid"], now["found"] / now["valid"],
+                (now["found"] - before["found"]) / now["valid"])
+    return max(usable, key=score, default=None)
 
 
 def call_brief(r, first_name):
@@ -47,10 +50,11 @@ def call_brief(r, first_name):
     lines += [f"**Next action:** {r['next_action']}", ""]
     money = r["billing"]
     if money.get("period_end"):
-        lines.append(f"- Billing: {money.get('status')}, £{money.get('amount', 0) / 100:.0f} on {day(money['period_end'])}. Not collected until Stripe shows it.")
+        value = f"£{money['amount'] / 100:.2f}" if money.get("amount") is not None else "amount unknown"
+        lines.append(f"- Billing: {money.get('status')}, {value} on {day(money['period_end'])}. Not collected until Stripe shows it.")
     if e:
         t = e["totals"]
-        lines.append(f"- Demand: {t['genuine']} confirmed job enquiries{' (not all reviewed)' if e['not_reviewed'] else ''}. {t['raw']} inbound events from {e['unique_contacts']} contacts: {t['other']} sales, spam or personal, {t['uncertain']} uncertain, {t['repeat']} repeats.")
+        lines.append(f"- Demand ({day(e['period_start'])} to {day(e['period_end'])}): {t['genuine']} confirmed job enquiries{' (not all reviewed)' if e['not_reviewed'] else ''}. {t['raw']} inbound events from {e['unique_contacts']} contacts: {t['other']} sales, spam or personal, {t['uncertain']} uncertain, {t['repeat']} repeats.")
     else:
         lines.append("- Demand: unknown (GHL not readable).")
     h = r["call_handling"]
@@ -61,7 +65,7 @@ def call_brief(r, first_name):
             lines.append(f"- Map {line}")
     rv = r["reviews"]
     if rv.get("total") is not None:
-        lines.append(f"- Reviews: {rv['total']}, {rv.get('unreplied', 0)} unanswered. Review requests sent from the app: {rv.get('requests_sent', 'unknown')}.")
+        lines.append(f"- Reviews: {rv['total']}, {rv.get('unreplied', 'unknown')} unanswered. Review requests sent from the app: {rv.get('requests_sent', 'unknown')}.")
     d = r["delivery"]
     lines.append(f"- Report: sent {d['sent'] or 'never (no record)'}, viewed {d['viewed'] or 'no view recorded'}. Groundwork send date {c.get('groundwork_send', 'unknown')}.")
     for p in r["promises"]:
@@ -74,10 +78,24 @@ def call_brief(r, first_name):
     return "\n".join(lines) + "\n"
 
 
-def draft_blockers(r):
+def draft_blockers(r, fortnightly=False):
     """Reasons a client draft must not go out as it stands."""
     stop = [i["summary"] for i in r["issues"] if i["type"] in ("unsupported_claims", "enquiry_route_broken")]
-    return stop + [b for b in r["calendar"]["blocked"] if b != "under 28 days live on the send date"]
+    return stop + r["calendar"]["fortnightly_blocked" if fortnightly else "blocked"]
+
+
+def client_map(m, area):
+    now, before = m["now"], m["before"]
+    check = f"On {day(m['scanned'])} we checked Google Maps for '{m['term']}' from {now['valid']} places around {area or 'your area'}."
+    reach = (f"Your business appeared in the results at {now['found']} of those places"
+             if now["found"] else "Your business didn't appear in the results we checked")
+    if before:
+        reach += f", compared with {before['found']} on {day(m['baseline'])}"
+    text = f"{check} {reach}."
+    if now["top3"]:
+        count = "one" if now["top3"] == 1 else now["top3"]
+        text += f" At {count} of those places, you were among the first three businesses shown."
+    return text
 
 
 def monthly_draft(r, first_name):
@@ -86,33 +104,22 @@ def monthly_draft(r, first_name):
         return None, ["identity held"]
     blockers = draft_blockers(r)
     area = r["identity"].get("town", "your area")
-    lines = [f"Hi {first_name}, here is where your Google setup is up to."]
+    lines = [f"Hi {first_name}, here's your monthly update from VANTIVE."]
     e = r["enquiries"]
     if e and e["totals"]["genuine"]:
-        lines.append(f"Job enquiries on your VANTIVE number: {e['totals']['genuine']}.")
-    elif e and e["totals"]["raw"]:
-        note = "Calls and messages have started coming in on your VANTIVE number."
-        if not e["not_reviewed"]:
-            note += " So far we can't confirm any of them as customers"
-            note += ", and several were people selling to you." if e["sales_events"] >= 3 else "."
-        lines.append(note)
+        lines.append(f"From {day(e['period_start'])} to {day(e['period_end'])} we confirmed {e['totals']['genuine']} job "
+                     + ("enquiry." if e["totals"]["genuine"] == 1 else "enquiries."))
     if m := best_map(r["maps"]):
-        now, before = m["now"], m["before"]
-        text = f"For '{m['term']}' you show on Google Maps at {now['found']} of {now['valid']} spots we check around {area}"
-        if before and before["found"] < now["found"]:
-            text += f", up from {before['found']} on {day(m['baseline'])}"
-        if now["top3"]:
-            text += f". You're in the top 3 at {now['top3']} of those spots, and that's what we're working to grow."
-        else:
-            text += ". You're not in the top 3 for it yet, which is what we're working towards."
-        lines.append(text)
+        lines.append(client_map(m, area))
     rv = r["reviews"]
     if rv.get("total") is not None:
-        lines.append(f"You're on {rv['total']} Google reviews" + (" and we've replied to every one." if not rv.get("unreplied") else "."))
+        lines.append(f"You're on {rv['total']} Google reviews" + (" and we've replied to every one." if rv["total"] > 0 and rv.get("unreplied") == 0 else "."))
     if r["work_done"]:
-        lines.append("What we've done: " + "; ".join(r["work_done"]) + ".")
+        lines.append("Our work so far includes " + ", ".join(r["work_done"]) + ".")
     if target := review_target(rv):
-        lines.append(f"One thing from you: after each job, send a review request from the app. {target - rv['total']} more takes you to {target}. That's a milestone, not a ranking promise.")
+        lines.append(f"Offer the review card or send a request after each job. {target - rv['total']} more takes you to {target}.")
+    if len(lines) == 1:
+        return None, blockers + ["no verified progress to report"]
     return "\n\n".join(lines), blockers
 
 
@@ -122,9 +129,12 @@ def fortnightly_draft(r, first_name):
     rv = r["reviews"]
     lines = [f"Hi {first_name}, quick update from VANTIVE."]
     if (m := best_map(r["maps"])) and m["before"] and m["now"]["found"] > m["before"]["found"]:
-        lines.append(f"You now show for '{m['term']}' at {m['now']['found']} of {m['now']['valid']} spots we check, up from {m['before']['found']}.")
+        lines.append(client_map(m, r["identity"].get("town")))
     if rv.get("total") is not None:
-        lines.append(f"Reviews: {rv['total']}.")
+        lines.append(f"You now have {rv['total']} Google reviews.")
     if target := review_target(rv):
-        lines.append(f"{target - rv['total']} more gets you to {target}. Send a request from the app after each job.")
-    return " ".join(lines), draft_blockers(r)
+        lines.append(f"{target - rv['total']} more gets you to {target}. Offer the review card or send a request after each job.")
+    blockers = draft_blockers(r, fortnightly=True)
+    if len(lines) == 1:
+        return None, blockers + ["no verified progress to report"]
+    return " ".join(lines), blockers

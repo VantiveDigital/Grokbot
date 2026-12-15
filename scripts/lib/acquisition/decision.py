@@ -1,5 +1,6 @@
 """One recommendation, decided by ordered gates. Nothing here can change a budget, an ad or a price."""
 from datetime import date, timedelta
+from decimal import Decimal, InvalidOperation
 
 from lib.local_seo.util import UK, parse_instant, sha256_of
 
@@ -97,6 +98,22 @@ def decide(case, cfg, delivery, identity, cover, funnel, comparison):
             missing.append(k)
     slots = capacity_slots(case.get("capacity"))
     proposal = case.get("proposal")
+    if proposal:
+        try:
+            shares = [Decimal(str(x)) for x in proposal.get("signup_share_range", [])]
+            costs = proposal.get("cost_per_prospect_range_minor")
+            valid = (shares and all(x.is_finite() and 0 <= x <= 1 for x in shares) and max(shares) > 0
+                     and costs and all(type(x) is int and x > 0 for x in costs)
+                     and all(type(proposal.get(k)) is int and proposal[k] > 0 for k in ("spend_minor", "expected_prospects"))
+                     and all(type(proposal.get(k, 0)) is int and proposal.get(k, 0) >= 0
+                             for k in ("committed_minor", "non_paid_prospects")))
+        except (InvalidOperation, TypeError):
+            valid = False
+        if not valid:
+            missing.append("valid_prospect_and_spend_scenario")
+            proposal = None
+        else:
+            proposal = dict(proposal, signup_share_range=shares)
     plan = scenarios(proposal, slots)
     if slots is None:
         missing.append("setup_capacity")
@@ -111,10 +128,9 @@ def decide(case, cfg, delivery, identity, cover, funnel, comparison):
     # The per-prospect limit needs the owner's reserve and a mature payment share, or it stays unknown.
     lim = case.get("limit_inputs") or {}
     limit = economics.media_limit(lim.get("pay_share"), lim.get("contribution_per_payer_minor"), lim.get("per_prospect_cost_minor"), lim.get("reserve_minor"))
-    offered = economics.per(proposal["spend_minor"], proposal.get("expected_prospects")) if proposal else None
     if limit is None:
         missing.append("media_limit_inputs")
-    elif limit <= 0 or (offered is not None and offered > limit):
+    elif limit <= 0 or (proposal and proposal["spend_minor"] > limit * proposal["expected_prospects"]):
         blockers.add("economics_below_hurdle")
     hurdle = owner.get("contribution_hurdle_minor")
     if hurdle is not None and m["contribution_minor"] is not None and m["contribution_minor"] < hurdle:
@@ -124,7 +140,7 @@ def decide(case, cfg, delivery, identity, cover, funnel, comparison):
     clear = not order and not missing
     ceiling = None
     if clear:
-        options = [cap["amount_minor"] - cap["spent_minor"]]
+        options = [cap["amount_minor"] - cap["spent_minor"] - (proposal or {}).get("committed_minor", 0)]
         if proposal:
             options.append(proposal["spend_minor"])
             share, cost = max(proposal["signup_share_range"]), min(proposal["cost_per_prospect_range_minor"])

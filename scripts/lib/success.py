@@ -39,7 +39,7 @@ def identity_conflicts(identity, evidence):
              "stripe": ("subscription_id", "stripe_subscription_id"), "groundwork": ("client_id", "client_id")}
     for source, (field, expected) in pairs.items():
         got = (evidence.get(source) or {}).get(field)
-        if got and got != identity.get(expected):
+        if str(got or "").strip() and got != identity.get(expected):
             bad.append(f"{source} {field} does not match the registry")
     return bad
 
@@ -57,29 +57,42 @@ def classify(events, labels=None, window_days=7):
     reviewer. Anything unlabelled is 'uncertain', never genuine. Same input, same output.
     """
     labels = labels or {}
-    seen, ledger, ids = {}, [], set()
-    for e in sorted(events, key=lambda e: (e["at"], e["id"])):
-        if e["id"] in ids or e.get("direction") != "inbound" or e.get("type") not in INBOUND:
+    groups, ledger, ids = {}, [], set()
+    for e in sorted(events, key=lambda e: (when(e["at"]), e["id"])):
+        if e.get("test") or e["id"] in ids or e.get("direction") != "inbound" or e.get("type") not in INBOUND:
             continue
         ids.add(e["id"])
         at, contact = when(e["at"]), e.get("contact") or e["id"]
         label = labels.get(e["id"]) or labels.get(contact) or {}
-        category = "other" if e.get("test") else label.get("category", "uncertain")
-        first = seen.get(contact)
-        original, reason = None, None
-        if (category in ("genuine", "outside_scope", "uncertain") and first and not label.get("new_job")
-                and at - first[0] <= timedelta(days=window_days)):
-            category, original = "repeat", first[1]
-        elif category != "other":
-            if category == "genuine" and first and not label.get("new_job"):
-                # The window only helps review: an older contact back again is not a new job until checked
-                category, reason = "uncertain", "same contact again after the matching window, check for a new job"
-            seen[contact] = (at, e["id"])
-        ledger.append({"id": e["id"], "at": e["at"], "type": e["type"], "contact": contact,
-                       "category": category, "original": original,
-                       "reason": "test contact" if e.get("test") else reason or label.get("reason", "not reviewed"),
-                       "sales": bool(label.get("sales")),
-                       "confidence": label.get("confidence", "none")})
+        category = label.get("category", "uncertain")
+        if category not in {"other", "genuine", "outside_scope", "uncertain"}:
+            category = "uncertain"
+        row = {"id": e["id"], "at": e["at"], "type": e["type"], "contact": contact,
+               "category": category, "original": None, "reason": label.get("reason", "not reviewed"),
+               "sales": bool(label.get("sales")), "confidence": label.get("confidence", "none")}
+        ledger.append(row)
+        if category == "other":
+            continue
+        group = groups.get(contact)
+        new_job = (labels.get(e["id"]) or {}).get("new_job") is True
+        if not group or new_job or at - group["start"] > timedelta(days=window_days):
+            returning = bool(group and not new_job)
+            group = groups[contact] = dict(start=at, root=row, returning=returning, decisions=set())
+        else:
+            row.update(category="repeat", original=group["root"]["id"])
+        if category not in ("genuine", "outside_scope"):
+            continue
+        root = group["root"]
+        group["decisions"].add(category)
+        if len(group["decisions"]) > 1 or (group["returning"] and category == "genuine"):
+            root.update(category="uncertain", reason="conflicting labels or returning contact, check for a new job",
+                        confidence="none")
+        elif root["category"] == "uncertain":
+            root.update(category=category, evidence_id=row["id"], confidence=row["confidence"], reason=row["reason"])
+    return ledger_totals(ledger)
+
+
+def ledger_totals(ledger):
     totals = {c: sum(1 for r in ledger if r["category"] == c)
               for c in ("genuine", "repeat", "other", "outside_scope", "uncertain")}
     totals["raw"] = len(ledger)
@@ -178,13 +191,37 @@ def expected_texts(events):
 
 def coverage(scan, term):
     """Top-3 coverage over valid points. A verified absence counts as outside the top 3."""
-    points = [p for p in scan["terms"].get(term, []) if not p.get("error")]
-    total = len(scan["terms"].get(term, []))
-    if not total or len(points) / total < MIN_GRID_COVERAGE:
+    cells = valid_cells(scan, term)
+    if not cells:
         return None
-    pos = [p.get("position") for p in points]
+    pos = list(cells.values())
     return {"top3": sum(1 for p in pos if p is not None and p <= 3),
-            "found": sum(1 for p in pos if p is not None), "valid": len(points), "points": total}
+            "found": sum(1 for p in pos if p is not None), "valid": len(pos), "points": scan["size"] ** 2}
+
+
+def valid_cells(scan, term):
+    size = scan.get("size")
+    if type(size) is not int or size <= 0:
+        return {}
+    points = scan["terms"].get(term, [])
+    # Legacy snapshots only supplied a dense, ordered array. Never infer missing slots.
+    dense = all("row" not in p and "col" not in p for p in points)
+    if dense and len(points) != size ** 2:
+        return {}
+    seen, cells = set(), {}
+    for idx, p in enumerate(points):
+        cell = divmod(idx, size) if dense else (p.get("row"), p.get("col"))
+        if any(type(i) is not int or not 0 <= i < size for i in cell) or cell in seen:
+            return {}
+        seen.add(cell)
+        rank = p.get("position")
+        if p.get("error") or "position" not in p or (rank is not None and (type(rank) is not int or rank < 1)):
+            continue
+        if rank is None and not (p.get("no_results") or p.get("competitors")):
+            if scan.get("failed_points") or (not dense and scan.get("failed_points") is None):
+                continue
+        cells[cell] = rank
+    return cells if len(cells) >= MIN_GRID_COVERAGE * size ** 2 else {}
 
 
 def compare_maps(scans):
@@ -195,10 +232,11 @@ def compare_maps(scans):
     latest, out = scans[-1], []
     grid = lambda s: (s.get("grid_generation"), s.get("size"), s.get("radius_km"),
                       s.get("centre"), s.get("provider"))
-    for term in sorted(latest["terms"]):
+    for term in latest["terms"]:
         now = coverage(latest, term)
-        base = next((s for s in scans[:-1] if grid(s) == grid(latest) and term in s["terms"]
-                     and coverage(s, term) and when(latest["at"]) - when(s["at"]) >= timedelta(days=7)), None)
+        base = next((s for s in reversed(scans[:-1]) if grid(s) == grid(latest) and term in s["terms"]
+                     and now and valid_cells(s, term).keys() == valid_cells(latest, term).keys()
+                     and when(latest["at"]) - when(s["at"]) >= timedelta(days=7)), None)
         before = coverage(base, term) if base else None
         row = {"term": term, "scanned": latest["at"][:10], "now": now, "before": before,
                "baseline": base["at"][:10] if base else None,
@@ -230,9 +268,26 @@ def calendar_view(identity, billing, reporting, today):
         out["gaps"].append("profile live date not recorded")
     elif not reporting.get("reports_since"):
         out["gaps"].append("reports_since is empty, so Groundwork's first-report hold cannot apply")
+    blocked = out["blocked"]
+    if reporting.get("reports_enabled") is not True:
+        blocked.append("reports switched off")
+    if reporting.get("opted_out") is not False:
+        blocked.append("client opted out" if reporting.get("opted_out") else "opt-out status unknown")
+    if reporting.get("recipient_verified") is not True:
+        blocked.append("report recipient not verified")
+    if billing.get("status") not in ("active", "trialing", "past_due", "unpaid"):
+        blocked.append("billing " + (billing.get("status") or "unverified"))
+    if identity.get("status") and identity["status"] not in ("active", "setting_up"):
+        blocked.append("client not active or setting up")
+    if not live:
+        blocked.append("profile live date not recorded")
+    out["fortnightly_blocked"] = blocked.copy()
+    if live and (today - live).days < 14:
+        out["fortnightly_blocked"].append("under 14 days live")
     end = billing.get("period_end")
     if not end:
-        out["gaps"].append("no verified renewal date")
+        for key in ("gaps", "blocked", "fortnightly_blocked"):
+            out[key].append("no verified renewal date")
         return out
     renews = when(end).date()
     send = send_date(renews)
@@ -245,14 +300,6 @@ def calendar_view(identity, billing, reporting, today):
         out["days_live_on_send"] = (send - live).days
         if (send - live).days < 28:
             out["blocked"].append("under 28 days live on the send date")
-    if not reporting.get("reports_enabled"):
-        out["blocked"].append("reports switched off")
-    if reporting.get("opted_out"):
-        out["blocked"].append("client opted out")
-    if billing.get("status") in ("canceled", "incomplete_expired"):
-        out["blocked"].append(f"billing {billing['status']}")
-    if not reporting.get("recipient_verified"):
-        out["blocked"].append("report recipient not verified")
     return out
 
 
@@ -287,7 +334,11 @@ def freshness(evidence, now):
         if not block or block.get("error"):
             out[source] = {"status": "missing", "error": (block or {}).get("error", "not collected")}
             continue
-        age = (now - when(block["collected_at"])).total_seconds() / 3600
+        try:
+            age = (now - when(block.get("collected_at"))).total_seconds() / 3600
+        except (ValueError, TypeError):
+            out[source] = {"status": "missing", "error": "invalid collection time"}
+            continue
         capped = bool(block.get("limits_hit"))
         status = "stale" if age > limit or age < -1 else "capped" if capped else "ok"
         out[source] = {"status": status, "age_hours": round(age, 1)}
@@ -308,10 +359,23 @@ def build(evidence, labels=None, promises=None, now=None):
         return dict(base, held=True, identity=identity, issues=[hold], next_action=hold["action"])
 
     fresh = freshness(evidence, now)
-    ghl, google, stripe, gw, site = (evidence.get(k) or {} for k in ("ghl", "google", "stripe", "groundwork", "site"))
+    # Missing IDs quarantine the source. Positive contradictions hold the client above.
+    for source, field in (("ghl", "location_id"), ("google", "gbp_location_id"),
+                          ("stripe", "subscription_id"), ("groundwork", "client_id")):
+        if fresh[source]["status"] == "ok" and not str(evidence[source].get(field) or "").strip():
+            fresh[source] = {"status": "unbound", "error": "missing " + field}
+    usable_evidence = {k: evidence[k] for k in fresh if fresh[k]["status"] == "ok"}
+    ghl, google, stripe, gw, site = (usable_evidence.get(k) or {} for k in ("ghl", "google", "stripe", "groundwork", "site"))
     ghl_ok = fresh["ghl"]["status"] == "ok"
     events = ghl.get("events") or []
-    enquiries = classify(events, labels) if ghl_ok else None
+    enquiries = None
+    if ghl_ok:
+        end = min(today, when(ghl["collected_at"]).date(), date.fromisoformat(ghl.get("to") or today.isoformat()))
+        start = max(end - timedelta(days=29), date.fromisoformat(ghl.get("from") or end.isoformat()))
+        # Match against the full lookback. Only count jobs first seen in the reporting window.
+        ledger = classify([e for e in events if when(e["at"]) <= min(now, when(ghl["collected_at"]))], labels)["ledger"]
+        enquiries = ledger_totals([row for row in ledger if start <= when(row["at"]).date() <= end])
+        enquiries.update(period_start=start.isoformat(), period_end=end.isoformat())
     handling = call_handling(events, now) if ghl_ok else None
     maps = compare_maps(gw.get("scans") or []) if fresh["groundwork"]["status"] == "ok" else []
     reporting = gw.get("reporting") or {}
@@ -336,12 +400,16 @@ def build(evidence, labels=None, promises=None, now=None):
                                     ghl.get("from"), ghl.get("to"), collected(ghl), len(calls),
                                     "complete" if ghl_ok else "unknown",
                                     None if ghl_ok else fresh["ghl"].get("error", fresh["ghl"]["status"])))
-    reviews = google.get("reviews") or {}
+    reviews = dict(google.get("reviews") or {})
+    if not gw or (gw.get("scans") and not all(m["now"] for m in maps)):
+        reviews.pop("third_place_typical", None)
+    if not ghl_ok:
+        reviews.pop("requests_sent", None)
     observations.append(observation(ref, "google", google.get("gbp_location_id"), "reviews_total", "reviews",
                                     None, google.get("to"), collected(google), reviews.get("total"),
                                     "complete" if reviews.get("total") is not None and fresh["google"]["status"] == "ok" else "unknown"))
 
-    issues = find_issues(ref, evidence, fresh, maps, handling, enquiries, calendar, reporting, promises, billing, now)
+    issues = find_issues(ref, usable_evidence, fresh, maps, handling, enquiries, calendar, reporting, promises, billing, now)
     return dict(base, held=False, identity=identity, freshness=fresh, observations=observations,
                 billing=billing, enquiries=enquiries, call_handling=handling, maps=maps,
                 reviews=reviews, calendar=calendar, delivery=delivery_state(reporting),

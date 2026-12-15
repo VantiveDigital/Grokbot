@@ -55,7 +55,7 @@ def save(r):
         text, blockers = make(r, first)
         head = "UNSENT DRAFT. Nik reviews and sends.\n"
         head += "".join(f"BLOCKED: {b}\n" for b in blockers)
-        write(name, r["slug"], head + "\n" + (text or "No draft: identity held.") + "\n")
+        write(name, r["slug"], head + "\n" + (text or "No client draft available.") + "\n")
 
 
 def slugs():
@@ -107,8 +107,13 @@ def main():
     if a.mode == "care-items":
         if failed:
             print("Incomplete: " + ", ".join(failed), file=sys.stderr)
+        payload = success.wake_items(rows)
+        for error in failed:
+            slug, kind = error.rsplit(": ", 1)
+            payload["items"].append(dict(ref=slug + ":build_failed", priority="data_gap", fingerprint=kind))
+        print(json.dumps(payload))
+        if failed or not rows:
             return 1
-        print(json.dumps(success.wake_items(rows)))
         return 0
     for r in rows:
         save(r)

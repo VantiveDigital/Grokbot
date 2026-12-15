@@ -97,14 +97,15 @@ def compare(baseline, current, eligible_ids, cfg, labels=None):
 
 def latest_pair(runs, cfg, now_iso=None):
     """Latest completed run and the latest earlier completed run in the same series."""
-    done = sorted((r for r in runs if r.get("completed_at") and (not now_iso or r["completed_at"] <= now_iso)),
-                  key=lambda r: (r["completed_at"], r["run_id"]))
+    from .util import parse_instant
+    done = sorted((r for r in runs if r.get("completed_at") and
+                   (not now_iso or parse_instant(r["completed_at"]) <= parse_instant(now_iso))),
+                  key=lambda r: (parse_instant(r["completed_at"]), r["run_id"]))
     if not done:
         return None, None
     cur = done[-1]
-    from .util import parse_instant
     gap = cfg.get("min_days_between_runs") or 0
     for r in reversed(done[:-1]):
-        if (parse_instant(cur["completed_at"]) - parse_instant(r["completed_at"])).days >= gap:
+        if r.get("series_id") == cur.get("series_id") and (parse_instant(cur["completed_at"]) - parse_instant(r["completed_at"])).days >= gap:
             return r, cur
     return None, cur

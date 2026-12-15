@@ -257,7 +257,9 @@ class QAMatrix(unittest.TestCase):
         c = case("roofing/fellside-roofing")
         result = engine.run_case(c, c["as_of"], CFG)
         text = export.client_preview(result, CFG, c["sources"]["enquiry_trends"].get("this_period"))["text"]
-        self.assertIn("27 of 45 comparable points, up from 18", text)
+        self.assertIn("from 45 places", text)
+        self.assertIn("27 of those places", text)
+        self.assertIn("first three at 18", text)
         self.assertIn("fell from 24 to 21", text)
         self.assertNotIn("—", text)
         self.assertEqual(result["portfolio"]["anchor"]["text"], "roofer")

@@ -12,7 +12,7 @@ micro-dollars, rounded up. Caps apply per run, per client and per funding accoun
 never creates a second spend. A timeout is marked uncertain and stays counted until a
 person reconciles it. Nothing here retries, and nothing here calls a provider.
 """
-import math
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 import sqlite3
 import time
 
@@ -23,9 +23,11 @@ class ReservationRefused(RuntimeError):
     pass
 
 
-def to_micro(usd):
-    """Round a protective reservation UP. Never round a fraction away before a cap check."""
-    return int(math.ceil(round(float(usd) * MICRO, 3)))
+def to_micro(usd, rounding=ROUND_CEILING):
+    amount = Decimal(str(usd))
+    if not amount.is_finite() or amount < 0:
+        raise ReservationRefused("amount must be finite and non-negative")
+    return int((amount * MICRO).to_integral_value(rounding=rounding))
 
 
 class Ledger:
@@ -50,14 +52,14 @@ class Ledger:
     def set_funding(self, account, cap_usd, balance_usd=None):
         with self._db() as db:
             db.execute("insert or replace into funding values (?,?,?,?)",
-                       (account, to_micro(cap_usd), None if balance_usd is None else int(balance_usd * MICRO),
+                       (account, to_micro(cap_usd, ROUND_FLOOR), None if balance_usd is None else to_micro(balance_usd, ROUND_FLOOR),
                         self.clock() if balance_usd is not None else None))
 
     def set_cap(self, scope, scope_id, cap_usd):
         if scope not in ("run", "client"):
             raise ValueError("scope must be run or client")
         with self._db() as db:
-            db.execute("insert or replace into caps values (?,?,?)", (scope, scope_id, to_micro(cap_usd)))
+            db.execute("insert or replace into caps values (?,?,?)", (scope, scope_id, to_micro(cap_usd, ROUND_FLOOR)))
 
     @staticmethod
     def _committed(db, where, args):
@@ -69,6 +71,8 @@ class Ledger:
     def reserve(self, key, account, run_id, client, amount_usd):
         """Reserve or refuse. Returns {"state", "fresh"}. Only fresh=True may dispatch."""
         amount = to_micro(amount_usd)
+        if not amount:
+            raise ReservationRefused("a dispatch must reserve a positive amount")
         with self._db() as db:
             db.execute("begin immediate")
             try:

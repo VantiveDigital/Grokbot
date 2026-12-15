@@ -9,7 +9,7 @@ import shutil
 from html import escape
 
 from . import ENGINE_VERSION, SCHEMA_VERSION
-from .util import EngineError, atomic_write_json, sha256_of, short_id, write_text_atomic
+from .util import parse_instant, EngineError, atomic_write_json, sha256_of, short_id, write_text_atomic
 
 MEANINGFUL_PP = 5.0
 
@@ -31,21 +31,19 @@ def client_preview(result, cfg, enquiries=None, delivery_evidence=None):
     allow_legacy = cfg.get("legacy_client_display")
     rows = [m for m in result.get("measurements") or [] if (allow_legacy or not m["legacy"])
             and m["term_key"] in reg and not reg[m["term_key"]]["branded"] and not reg[m["term_key"]]["excluded"]]
-    compared = [m for m in rows if m.get("comparison") and m["comparison"]["reliable"]]
-    improved = [m for m in compared if (m["comparison"]["change_pp"] or 0) >= MEANINGFUL_PP]
-
-    def main(m):
-        return 1 if services.get(reg[m["term_key"]]["service_id"], {}).get("priority") == "main" else 0
-
-    featured, mode = None, None
-    if improved:
-        featured = sorted(improved, key=lambda m: (-main(m), -m["comparison"]["current"]["hits"], reg[m["term_key"]]["term_id"]))[0]
-        mode = "improved"
-    else:
-        standing = [m for m in rows if m["coverage_ok"]]
-        if standing:
-            featured = sorted(standing, key=lambda m: (-main(m), -(m["current"]["exposure"] or 0), reg[m["term_key"]]["term_id"]))[0]
-            mode = "standing" if featured.get("comparison") and featured["comparison"]["reliable"] else "starting"
+    # One fresh series per search. Never revive an old winner when its latest data is incomplete.
+    latest = {}
+    for m in sorted(rows, key=lambda x: parse_instant(x["current_at"])):
+        latest[m["term_key"]] = m
+    rows = [m for m in latest.values() if m["coverage_ok"]]
+    def strength(m):
+        c = m.get("comparison")
+        exposure = c["current"]["hits"] / c["common_valid"] if c and c["reliable"] else m["current"]["exposure"]
+        return (-exposure, reg[m["term_key"]]["term_id"])
+    featured = min(rows, key=strength, default=None)
+    mode = "starting"
+    if featured and featured.get("comparison") and featured["comparison"]["reliable"]:
+        mode = "improved" if featured["comparison"]["change_pp"] >= MEANINGFUL_PP else "standing"
     lines = []
     if featured is None:
         legacy_only = bool(result.get("measurements")) and not allow_legacy and all(
@@ -61,37 +59,26 @@ def client_preview(result, cfg, enquiries=None, delivery_evidence=None):
             lines.append(delivery_evidence)
     else:
         q = featured["query"]
-        if mode == "improved":
-            c = featured["comparison"]
-            lines.append(f"Your business appeared in the first three local results for {q} at {c['current']['hits']} of "
-                         f"{c['common_valid']} comparable points, up from {c['baseline']['hits']}.")
-        elif mode == "standing":
-            c = featured["comparison"]
-            if not c["current"]["hits"] and not c["baseline"]["hits"]:
-                lines.append(f"Your business is not yet in the first three local results for {q} at any of the "
-                             f"{c['common_valid']} points we compared. This is the starting point we are working from.")
-            else:
-                lines.append(f"Your business currently appears in the first three local results for {q} at "
-                         f"{c['current']['hits']} of {c['common_valid']} comparable points "
-                         f"({'the same as' if c['change_pp'] == 0 else 'down from' if c['change_pp'] < 0 else 'up from'} "
-                         f"{c['baseline']['hits']} last time).")
-        else:
-            cur = featured["current"]
-            if not cur["hits"]:
-                lines.append(f"Starting measurement: your business is not yet in the first three local results for {q} "
-                             f"at any of the {cur['valid']} points we checked.")
-            else:
-                lines.append(f"Starting measurement: your business appeared in the first three local results for {q} at "
-                         f"{cur['hits']} of {cur['valid']} points we checked.")
+        c = featured.get("comparison")
+        comparable = c and c["reliable"]
+        total = c["common_valid"] if comparable else featured["current"]["valid"]
+        hits = c["current"]["hits"] if comparable else featured["current"]["hits"]
+        line = (f"We checked what people searching Google for '{q}' would see from {total} places. "
+                f"Your business was among the first three local businesses shown at {hits} of those places.")
+        if comparable:
+            line += f" We checked the same places on {_fmt_date(c['baseline_at'])} and found you in the first three at {c['baseline']['hits']}."
+        lines.append(line)
         if anchor and anchor["term_key"] != featured["term_key"]:
             am = next((m for m in rows if m["term_key"] == anchor["term_key"] and m.get("comparison")
                        and m["comparison"]["reliable"]), None)
             if am:
                 c = am["comparison"]
                 verb = "rose" if c["change_pp"] > 0 else "fell" if c["change_pp"] < 0 else "held"
-                lines.append(f"The broader {anchor['text']} search {verb} from {c['baseline']['hits']} to "
-                             f"{c['current']['hits']}." if verb != "held" else
-                             f"The broader {anchor['text']} search held at {c['current']['hits']}.")
+                lines.append(f"For '{anchor['text']}', the number of places where you appeared among the first three "
+                             f"businesses {verb} from {c['baseline']['hits']} to {c['current']['hits']} out of "
+                             f"{c['common_valid']} checked." if verb != "held" else
+                             f"For '{anchor['text']}', you stayed in the first three at {c['current']['hits']} of "
+                             f"the {c['common_valid']} places we checked.")
             else:
                 lines.append(f"We are still building a fair comparison for {anchor['text']}.")
     nxt = (result.get("decisions") or {}).get("primary") or {}
@@ -118,9 +105,9 @@ def client_preview(result, cfg, enquiries=None, delivery_evidence=None):
         alt = (f"Map for {caption}. {hits} of {shown} points show the business in the first three local results."
                + (f" {unknown} points had no fair reading and are grey." if unknown else "")
                + (f" Areas in the first three include {', '.join(areas[:4])}." if areas else ""))
-    return {"mode": mode, "featured_term": featured["query"] if featured else None,
-            "selection_reason": {"improved": "commercially important term with a meaningful improvement",
-                                 "standing": "no term improved; strongest relevant current coverage",
+    return {"mode": mode, "featured_at": featured["current_at"] if featured else None, "featured_term": featured["query"] if featured else None,
+            "selection_reason": {"improved": "strongest current coverage with a meaningful improvement",
+                                 "standing": "strongest relevant current coverage",
                                  "starting": "no comparable earlier run; starting measurement",
                                  "no_map": "no grid met the coverage rule",
                              "no_map_legacy": "only legacy combined scans; client display of legacy data is off"}[mode],
@@ -129,14 +116,14 @@ def client_preview(result, cfg, enquiries=None, delivery_evidence=None):
             "text": text, "map_alt": alt, "map_caption": caption, "fortnightly_line": lines[0] if lines else None}
 
 
-MAP_STYLE = {"top3": ("#1f7a3d", "In the first three"), "not_top3": ("#c9502e", "Checked, not in the first three"),
-             "unknown": ("#b0b8c2", "No fair reading"), "outside": ("#ffffff", "Outside the area")}
+MAP_STYLE = {"top3": ("#08685F", "In the first three"), "not_top3": ("#DCE5F4", "Checked, not in the first three"),
+             "unknown": ("#E2E8F0", "No fair reading"), "outside": ("#ffffff", "Outside the area")}
 
 
 def map_svg(result, preview):
     """Labelled client map as a plain SVG. Row and column only: no coordinates, no map tiles, no network."""
     q = preview.get("featured_term")
-    m = next((x for x in result.get("measurements") or [] if x["query"] == q and not x["legacy"]), None) if q else None
+    m = next((x for x in result.get("measurements") or [] if x["query"] == q and x["current_at"] == preview.get("featured_at") and not x["legacy"]), None) if q else None
     if not m:
         return None
     size, step, top = m["footprint"]["size"], 60, 70
@@ -149,11 +136,12 @@ def map_svg(result, preview):
            f'{escape(m["footprint"]["centre"])}, north at the top</text>']
     for c in m["cells"]:
         colour, label = MAP_STYLE[c["state"]]
+        ink = "#ffffff" if c["state"] == "top3" else "#334155"
         x, y = 20 + c["col"] * step + step // 2, top + c["row"] * step + step // 2
         mark = {"top3": "\u2713", "not_top3": "", "unknown": "?", "outside": ""}[c["state"]]
         out.append(f'<g><title>{escape((c["area"] or "") + ": " + label)}</title>'
                    f'<circle cx="{x}" cy="{y}" r="22" fill="{colour}" stroke="#d5d9de"/>'
-                   f'<text x="{x}" y="{y + 6}" font-size="18" fill="#ffffff" text-anchor="middle">{mark}</text></g>')
+                   f'<text x="{x}" y="{y + 6}" font-size="18" fill="{ink}" text-anchor="middle">{mark}</text></g>')
     for i, state in enumerate(("top3", "not_top3", "unknown")):
         y = top + size * step + 28 + i * 24
         out.append(f'<circle cx="32" cy="{y - 4}" r="8" fill="{MAP_STYLE[state][0]}"/>'

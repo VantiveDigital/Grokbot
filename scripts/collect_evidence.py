@@ -50,7 +50,7 @@ select s.id::text as scan, s.created_at as at, s.completed_at, s.grid_generation
             then s.keyword_count * s.point_count - s.request_count end as failed_points
 from rank_scans s join rank_snapshots p on p.scan_id=s.id join keywords k on k.id=p.keyword_id
 join grid_points g on g.id=p.grid_point_id
-where s.location_id=%s::uuid and s.status='complete' order by s.created_at
+where s.location_id=%s::uuid and s.status='complete' order by s.created_at, k.priority, k.term, g.row, g.col
 """
 GRIDS_SQL = """
 select generation, row, col, lat, lng, town from grid_points where location_id=%s::uuid order by generation, row, col
@@ -142,7 +142,7 @@ def groundwork(cur, c):
         "reporting": {
             "reports_enabled": c["reports_enabled"], "opted_out": c["reports_opt_out"],
             "reports_since": c["reports_since"], "live_since": c["reports_since"] or live,
-            "recipient_verified": bool(c["report_phone"]) and c["report_phone"] == (answers.get("google") or {}).get("alertMobile", c["report_phone"]),
+            "recipient_verified": bool(c["report_phone"]) and c["report_phone"] == (answers.get("google") or {}).get("alertMobile"),
             "viewed": views["viewed"].isoformat() if views["viewed"] else None,
             "sends": [{"at": a["occurred_at"].isoformat(), "message_id": a["message_id"], "status": "sent"}
                       for a in activity if a["kind"] == "report.sent"],
@@ -251,17 +251,9 @@ def ghl(c):
             events.append({"id": m["id"], "at": at.astimezone(UK).isoformat(), "contact": ref, "type": shape,
                            "direction": m.get("direction"), "status": m.get("status") or call.get("status"),
                            "duration": call.get("duration"), "kind": text_kind(m), "test": test})
-    # one chat per contact per day is one event, not one per message
-    seen, out = set(), []
-    for e in sorted(events, key=lambda e: e["at"]):
-        if e["type"] == "chat" and e["direction"] == "inbound":
-            key = (e["contact"], e["at"][:10])
-            if key in seen:
-                continue
-            seen.add(key)
-        out.append(e)
+    # Keep each chat so later confirmations retain their own evidence ID.
     return {"location_id": loc, "from": start.date().isoformat(), "to": uk_today().isoformat(),
-            "events": out, "limits_hit": sorted(set(limits))}
+            "events": events, "limits_hit": sorted(set(limits))}
 
 
 def google(c):
@@ -277,8 +269,8 @@ def google(c):
     raw, count, rating = gbp.list_reviews(c["gbp_account_id"], loc)
     return {"gbp_location_id": loc, "from": days[0]["date"], "to": days[-1]["date"],
             "calls": total["calls"], "websiteClicks": total["websiteClicks"], "views": total["views"],
-            "reviews": {"total": count if count is not None else len(raw), "rating": rating,
-                        "unreplied": sum(1 for r in raw if not r.get("reviewReply"))}}
+            "reviews": {"total": count, "rating": rating,
+                        "unreplied": sum(1 for r in raw if not r.get("reviewReply")) if len(raw) == count else None}}
 
 
 def page_text(url):

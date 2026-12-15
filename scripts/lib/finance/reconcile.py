@@ -76,11 +76,14 @@ def invoices(view, book):
         else:
             cash = receipts.get(ref) if paid is None else paid
             cash = None if cash is None else max(0, cash - returned[ref])
-        out.append({**i, "remaining_minor": None if other else due, "paid_minor": cash, "other_currency": other})
+        out.append({**i, "remaining_minor": None if other else due, "paid_minor": cash,
+                    "refunded_minor": returned[ref], "other_currency": other})
     owed = [i for i in out if i["state"] in ("open", "uncollectible") and i["remaining_minor"] != 0]
     spare = {p: e["signed_minor"] - used[p] for p, e in sorted(book["paid"].items()) if used[p] < e["signed_minor"]}
-    return {"rows": out, "latest_open_minor": sum(i["remaining_minor"] or 0 for i in owed if i.get("latest")),
-            "open_minor": sum(i["remaining_minor"] or 0 for i in owed), "open_count": len(owed), "open_unknown": sum(i["remaining_minor"] is None for i in owed),
+    def outstanding(rows):
+        return None if any(i["remaining_minor"] is None for i in rows) else sum(i["remaining_minor"] for i in rows)
+    return {"rows": out, "latest_open_minor": outstanding([i for i in owed if i.get("latest")]),
+            "open_minor": outstanding(owed), "open_count": len(owed), "open_unknown": sum(i["remaining_minor"] is None for i in owed),
             "problems": problems, "unallocated_minor": spare if view["allocations"] else None}
 
 

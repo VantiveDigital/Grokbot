@@ -18,7 +18,7 @@ DEFAULTS = {
     # Section 10: comparisons
     "coverage_min": 0.90,
     "missing_cluster_size": 3,          # this many orthogonally adjacent missing points withholds a trend
-    "min_days_between_runs": 0,         # spec: latest earlier completed run; client_success.py uses 7
+    "min_days_between_runs": 7,
     # Section 09: matching
     "match_requires_corroboration": True,
     # Section 11: competitors
@@ -44,7 +44,7 @@ ASSUMPTIONS = {
     "local_volume_bands": "Engine choice: monthly local searches to a 0-5 rating. Bands not validated.",
     "coverage_min": "Spec pilot default: 90% common valid points.",
     "missing_cluster_size": "Engine choice: 3 adjacent missing points could hide a district.",
-    "min_days_between_runs": "Spec says latest earlier run. Client Success uses 7 days. Nik to choose.",
+    "min_days_between_runs": "Match Client Success. Exclude quick rescans from trend claims.",
     "milestone_min_points": "Engine choice: fewer than 5 third-place observations gives a habit, not a number.",
     "review_after_days": "Spec section 13 pilot window.",
     "price_usd": "Repository planning rates (dfs.py, keyword_volumes.py). Verify before any activation.",
