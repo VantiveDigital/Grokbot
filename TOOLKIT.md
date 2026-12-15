@@ -138,3 +138,5 @@ Read-only evidence, one private record per client, unsent drafts and an exceptio
 `local_seo.py` plans searches and compares map scans from saved records. No network, spend or sending. Do not schedule it. See [docs/local_seo/README.md](docs/local_seo/README.md).
 
 `acquisition.py` checks ad spend against enquiries, signups and cash from saved records. No network, spend or sending. Do not schedule it. See [docs/acquisition/README.md](docs/acquisition/README.md).
+
+`finance_intel.py` explains plan value, collections, costs and 13-week cash from saved records. No network, charges or sending. Do not schedule it. See [docs/finance/README.md](docs/finance/README.md).

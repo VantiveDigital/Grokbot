@@ -62,6 +62,8 @@ fewer). The AI only does judgement and writing.
 
 `acquisition.py` is an offline release candidate awaiting audit. It reads saved ad and sales snapshots and is not used by any bot. See [docs/acquisition/README.md](../docs/acquisition/README.md).
 
+`finance_intel.py` is an offline release candidate awaiting audit. It reads a saved finance snapshot and is not used by any bot. See [docs/finance/README.md](../docs/finance/README.md).
+
 ## Per-bot entry points (read-only digests)
 
 `check_sales.py`, `check_onboarding.py`, `check_client_care.py`, `check_google_web.py`, `check_ads.py`,

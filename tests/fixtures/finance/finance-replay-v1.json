@@ -1,0 +1,244 @@
+{
+  "version": "vantive-finance-v1",
+  "metadata": "Independent offline cases. Synthetic identifiers. Billing figures mirror aggregate observations only. GBP integer pence. Rates in basis points except churn, stored as counts. No network.",
+  "inputs": {
+    "billing": [
+      {
+        "ref": "S1",
+        "state": "active",
+        "monthly_minor": 24700,
+        "legacy_state": "active",
+        "legacy_monthly_minor": 24700,
+        "customer_match": true,
+        "latest_invoice_paid_minor": 24700,
+        "latest_invoice_remaining_minor": 0
+      },
+      {
+        "ref": "S2",
+        "state": "active",
+        "monthly_minor": 9700,
+        "legacy_state": "active",
+        "legacy_monthly_minor": 9700,
+        "customer_match": true,
+        "latest_invoice_paid_minor": 9700,
+        "latest_invoice_remaining_minor": 0
+      },
+      {
+        "ref": "S3",
+        "state": "active",
+        "monthly_minor": 19700,
+        "legacy_state": null,
+        "legacy_monthly_minor": null,
+        "customer_match": false,
+        "latest_invoice_paid_minor": 19700,
+        "latest_invoice_remaining_minor": 0
+      },
+      {
+        "ref": "S4",
+        "state": "trialing",
+        "monthly_minor": 19700,
+        "legacy_state": "trialing",
+        "legacy_monthly_minor": 19700,
+        "customer_match": true,
+        "latest_invoice_paid_minor": 0,
+        "latest_invoice_remaining_minor": 0
+      },
+      {
+        "ref": "S5",
+        "state": "trialing",
+        "monthly_minor": 19700,
+        "legacy_state": "trialing",
+        "legacy_monthly_minor": 19700,
+        "customer_match": true,
+        "latest_invoice_paid_minor": 0,
+        "latest_invoice_remaining_minor": 0
+      },
+      {
+        "ref": "S6",
+        "state": "trialing",
+        "monthly_minor": 19700,
+        "legacy_state": "trialing",
+        "legacy_monthly_minor": 19700,
+        "customer_match": true,
+        "latest_invoice_paid_minor": 0,
+        "latest_invoice_remaining_minor": 0
+      },
+      {
+        "ref": "S7",
+        "state": "trialing",
+        "monthly_minor": 9700,
+        "legacy_state": null,
+        "legacy_monthly_minor": null,
+        "customer_match": true,
+        "latest_invoice_paid_minor": 0,
+        "latest_invoice_remaining_minor": 0
+      },
+      {
+        "ref": "S8",
+        "state": "past_due",
+        "monthly_minor": 19700,
+        "legacy_state": "trialing",
+        "legacy_monthly_minor": 19700,
+        "customer_match": true,
+        "latest_invoice_paid_minor": 0,
+        "latest_invoice_remaining_minor": 19700
+      },
+      {
+        "ref": "S9",
+        "state": "unpaid",
+        "monthly_minor": 4700,
+        "legacy_state": "unpaid",
+        "legacy_monthly_minor": 4700,
+        "customer_match": true,
+        "latest_invoice_paid_minor": 0,
+        "latest_invoice_remaining_minor": 4700
+      }
+    ],
+    "ledger": {
+      "through_exclusive": "2027-01-11",
+      "observed_before_exclusive": [
+        "2027-01-11",
+        "2027-01-12"
+      ],
+      "events": [
+        {
+          "event": "e1",
+          "transaction": "txn_1",
+          "kind": "service",
+          "signed_minor": 19700,
+          "occurred": "2027-01-01",
+          "observed": "2027-01-01"
+        },
+        {
+          "event": "e2",
+          "transaction": "txn_1",
+          "kind": "service",
+          "signed_minor": 19700,
+          "occurred": "2027-01-01",
+          "observed": "2027-01-02"
+        },
+        {
+          "event": "e3",
+          "transaction": "txn_2",
+          "kind": "setup",
+          "signed_minor": 15000,
+          "occurred": "2027-01-05",
+          "observed": "2027-01-05"
+        },
+        {
+          "event": "e4",
+          "transaction": "txn_3",
+          "kind": "fee",
+          "signed_minor": -500,
+          "occurred": "2027-01-06",
+          "observed": "2027-01-06"
+        },
+        {
+          "event": "e5",
+          "transaction": "txn_4",
+          "kind": "refund",
+          "signed_minor": -5000,
+          "occurred": "2027-01-09",
+          "observed": "2027-01-11",
+          "parent": "txn_1"
+        }
+      ]
+    },
+    "retention": {
+      "opening": {
+        "A": 20000,
+        "B": 10000,
+        "C": 10000
+      },
+      "closing": {
+        "A": 25000,
+        "B": 8000,
+        "D": 19700
+      }
+    },
+    "bank": {
+      "opening": 100000,
+      "reserve": 40000,
+      "ordered_movements": [
+        -70000,
+        60000
+      ]
+    },
+    "growth": {
+      "active": 54100,
+      "price": 19700,
+      "targets": [
+        350000,
+        500000,
+        1000000
+      ]
+    },
+    "november": {
+      "revenue": 54100,
+      "costs": [
+        49952,
+        29924,
+        12201,
+        1194,
+        528
+      ],
+      "control_meta": 49952
+    },
+    "processor": {
+      "opening": 2000,
+      "service": 19700,
+      "fee": 500,
+      "payout": 18000
+    }
+  },
+  "expected": {
+    "billing": {
+      "legacy": 113200,
+      "active": 54100,
+      "trial": 68800,
+      "unmatched_active": 19700,
+      "latest_open": 24400,
+      "paid_active_latest": 54100
+    },
+    "ledger": {
+      "gross_service": 19700,
+      "setup": 15000,
+      "net_after_fees_by_cutoff": [
+        34200,
+        29200
+      ]
+    },
+    "retention": {
+      "opening": 40000,
+      "closing": 52700,
+      "gross_bps": 7000,
+      "net_bps": 8250,
+      "lost": 1,
+      "opening_count": 3
+    },
+    "bank": {
+      "minimum": 30000,
+      "closing": 90000,
+      "shortfall": 10000
+    },
+    "growth": {
+      "plans": [
+        16,
+        23,
+        49
+      ],
+      "ending": [
+        369300,
+        507200,
+        1019400
+      ]
+    },
+    "november": {
+      "costs": 93799,
+      "gap": -39699
+    },
+    "processor": {
+      "closing": 3200
+    }
+  }
+}
