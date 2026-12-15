@@ -116,7 +116,7 @@ def client_preview(result, cfg, enquiries=None, delivery_evidence=None):
             "text": text, "map_alt": alt, "map_caption": caption, "fortnightly_line": lines[0] if lines else None}
 
 
-MAP_STYLE = {"top3": ("#08685F", "In the first three"), "not_top3": ("#DCE5F4", "Checked, not in the first three"),
+MAP_STYLE = {"top3": ("#08733F", "In the first three"), "not_top3": ("#FFD1D1", "Checked, not in the first three"),
              "unknown": ("#E2E8F0", "No fair reading"), "outside": ("#ffffff", "Outside the area")}
 
 
