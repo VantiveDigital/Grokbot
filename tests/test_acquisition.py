@@ -391,6 +391,11 @@ class Events(unittest.TestCase):
         self.assertEqual(ev["LeadContacted"]["category"], "no_evidence")
         self.assertEqual((ev["Purchase"]["category"], ev["Purchase"]["proposed_milestone"]), ("signup_not_payment", "signup"))
 
+    def test_records_not_loaded_are_not_checked_rather_than_missing(self):
+        src = {**base()["sources"], "ledger": {"complete": False}, "stages": {"complete": True, "covers": ["fit_poor"]}}
+        _, ev = self.rows((), [("LeadContacted", "2027-01-05"), ("LeadQualified", "2027-01-05"), ("Purchase", "2027-01-05")], sources=src)
+        self.assertEqual({e["category"] for e in ev.values()}, {"not_checked"})
+
     def test_batch_count_cannot_confirm_each_event(self):
         self.assertEqual([feedback.batch_state(3, n) for n in (3, 2, None)], ["acknowledged", "uncertain", "uncertain"])
         self.assertEqual(feedback.batch_state(3, 0, error=True), "rejected")
