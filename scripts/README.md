@@ -60,6 +60,8 @@ fewer). The AI only does judgement and writing.
 
 `local_seo.py` is an offline release candidate awaiting audit. It is not used by any bot. See [docs/local_seo/README.md](../docs/local_seo/README.md).
 
+`acquisition.py` is an offline release candidate awaiting audit. It reads saved ad and sales snapshots and is not used by any bot. See [docs/acquisition/README.md](../docs/acquisition/README.md).
+
 ## Per-bot entry points (read-only digests)
 
 `check_sales.py`, `check_onboarding.py`, `check_client_care.py`, `check_google_web.py`, `check_ads.py`,

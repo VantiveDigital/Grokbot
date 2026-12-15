@@ -1,0 +1,193 @@
+{
+  "schema": "vantive.acquisition.fixture.v2",
+  "synthetic": true,
+  "scenario": "First verified Meta touch per new business. All requests are verified Meta for this synthetic example. Real click tags alone are insufficient. Explicit prior customers are excluded at all new-acquisition stages. Count each successful payment once by transaction ID. Missing fees and labour mean contribution is unknown.",
+  "inputs": {
+    "currency": "GBP",
+    "timezone": "Europe/London",
+    "delivery": [
+      {
+        "date": "2027-01-01",
+        "ad": "A",
+        "spend_minor": 6000
+      },
+      {
+        "date": "2027-01-01",
+        "ad": "B",
+        "spend_minor": 4000
+      }
+    ],
+    "requests": [
+      {
+        "request_id": "R1",
+        "contact": "C1",
+        "business": "B1",
+        "ad": "A",
+        "channel": "meta",
+        "occurred_at": "2027-01-01T12:00:00Z",
+        "observed_at": "2027-01-01T12:00:00Z"
+      },
+      {
+        "request_id": "R2",
+        "contact": "C1",
+        "business": "B1",
+        "ad": "B",
+        "channel": "meta",
+        "occurred_at": "2027-01-02T12:00:00Z",
+        "observed_at": "2027-01-02T12:00:00Z"
+      },
+      {
+        "request_id": "R3",
+        "contact": "C2",
+        "business": "B1",
+        "ad": "B",
+        "channel": "meta",
+        "occurred_at": "2027-01-03T12:00:00Z",
+        "observed_at": "2027-01-03T12:00:00Z"
+      },
+      {
+        "request_id": "R4",
+        "contact": "C3",
+        "business": "B2",
+        "ad": null,
+        "channel": "meta",
+        "occurred_at": "2027-01-04T12:00:00Z",
+        "observed_at": "2027-01-04T12:00:00Z"
+      },
+      {
+        "request_id": "R5",
+        "contact": "C4",
+        "business": "B3",
+        "ad": "B",
+        "channel": "meta",
+        "occurred_at": "2027-01-05T12:00:00Z",
+        "observed_at": "2027-01-05T12:00:00Z"
+      },
+      {
+        "request_id": "R6",
+        "contact": "C5",
+        "business": "B4",
+        "ad": "A",
+        "channel": "meta",
+        "occurred_at": "2027-01-06T12:00:00Z",
+        "observed_at": "2027-01-06T12:00:00Z"
+      },
+      {
+        "request_id": "R7",
+        "contact": "C6",
+        "business": "B5",
+        "ad": "B",
+        "channel": "meta",
+        "occurred_at": "2027-01-07T12:00:00Z",
+        "observed_at": "2027-01-07T12:00:00Z"
+      }
+    ],
+    "prior_customers": [
+      "B4"
+    ],
+    "verified_fit": [
+      "B1",
+      "B3"
+    ],
+    "poor_fit": [
+      "B5"
+    ],
+    "subscriptions": [
+      {
+        "business": "B1",
+        "signed": "2027-01-06T12:00:00Z",
+        "service_due": "2027-01-08"
+      },
+      {
+        "business": "B2",
+        "signed": "2027-01-06T12:00:00Z",
+        "service_due": "2027-01-20"
+      },
+      {
+        "business": "B3",
+        "signed": "2027-01-07T12:00:00Z",
+        "service_due": "2027-01-21"
+      }
+    ],
+    "settled_ledger": [
+      {
+        "event_id": "E1",
+        "transaction_id": "P1",
+        "business": "B1",
+        "type": "service",
+        "amount_minor": 19700,
+        "occurred_at": "2027-01-08T12:00:00Z",
+        "observed_at": "2027-01-08T12:00:00Z"
+      },
+      {
+        "event_id": "E2",
+        "transaction_id": "P1",
+        "business": "B1",
+        "type": "service",
+        "amount_minor": 19700,
+        "occurred_at": "2027-01-08T12:00:00Z",
+        "observed_at": "2027-01-08T12:00:00Z"
+      },
+      {
+        "event_id": "E3",
+        "transaction_id": "P2",
+        "business": "B3",
+        "type": "setup",
+        "amount_minor": 15000,
+        "occurred_at": "2027-01-08T12:00:00Z",
+        "observed_at": "2027-01-08T12:00:00Z"
+      },
+      {
+        "event_id": "E4",
+        "transaction_id": "F1",
+        "business": "B1",
+        "type": "refund",
+        "amount_minor": -5000,
+        "occurred_at": "2027-01-09T12:00:00Z",
+        "observed_at": "2027-01-11T12:00:00Z",
+        "original_transaction_id": "P1"
+      }
+    ],
+    "period_end_exclusive": "2027-01-11T00:00:00Z",
+    "known_before_exclusive": [
+      "2027-01-11T00:00:00Z",
+      "2027-01-12T00:00:00Z"
+    ]
+  },
+  "expected": {
+    "raw_requests": 7,
+    "new_contacts": 5,
+    "new_businesses": 4,
+    "returning_businesses": 1,
+    "verified_fit_businesses": 2,
+    "unknown_fit_businesses": 1,
+    "poor_fit_businesses": 1,
+    "ad_by_new_business": {
+      "B1": "A",
+      "B2": null,
+      "B3": "B",
+      "B5": "B"
+    },
+    "ad_linked_share": 0.75,
+    "signed": 3,
+    "first_service_payers": 1,
+    "service_not_due": 2,
+    "media_spend_minor": 10000,
+    "cost_per_new_contact_minor": 2000,
+    "cost_per_new_business_minor": 2500,
+    "observed_paid_media_cac_minor": 10000,
+    "service_gross_minor": 19700,
+    "setup_gross_minor": 15000,
+    "net_by_cutoff_minor": [
+      34700,
+      29700
+    ],
+    "contribution_minor": null,
+    "decision": "hold",
+    "blockers": [
+      "immature",
+      "incomplete_ad_linkage",
+      "unknown_costs"
+    ]
+  }
+}

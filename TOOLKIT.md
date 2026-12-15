@@ -136,3 +136,5 @@ Read-only evidence, one private record per client, unsent drafts and an exceptio
 ## Local SEO engine (offline candidate, not in use)
 
 `local_seo.py` plans searches and compares map scans from saved records. No network, spend or sending. Do not schedule it. See [docs/local_seo/README.md](docs/local_seo/README.md).
+
+`acquisition.py` checks ad spend against enquiries, signups and cash from saved records. No network, spend or sending. Do not schedule it. See [docs/acquisition/README.md](docs/acquisition/README.md).
