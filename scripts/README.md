@@ -58,6 +58,8 @@ fewer). The AI only does judgement and writing.
 | `ghl_workflows.py` | Standard workflows published per sub-account (MCTB, Conversation AI, forms, reviews...) | `[--client X]` | ghl_workflows/<slug> | Onboarding, Ops & QA |
 | `dfs_balance.py` | DataForSEO balance + spend since last check, alarm under $5 / over $2 | `[--min 5 --max-spend 2]` | dfs_balance/_all | Ops & QA, Research |
 
+`local_seo.py` is an offline release candidate awaiting audit. It is not used by any bot. See [docs/local_seo/README.md](../docs/local_seo/README.md).
+
 ## Per-bot entry points (read-only digests)
 
 `check_sales.py`, `check_onboarding.py`, `check_client_care.py`, `check_google_web.py`, `check_ads.py`,

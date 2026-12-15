@@ -132,3 +132,7 @@ Scripts live in `/home/box/vantive/scripts/` and are listed in `scripts/README.m
 ## Client success checks
 
 Read-only evidence, one private record per client, unsent drafts and an exceptions list. See [docs/client-success.md](docs/client-success.md).
+
+## Local SEO engine (offline candidate, not in use)
+
+`local_seo.py` plans searches and compares map scans from saved records. No network, spend or sending. Do not schedule it. See [docs/local_seo/README.md](docs/local_seo/README.md).

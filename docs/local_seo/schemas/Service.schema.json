@@ -1,0 +1,78 @@
+{
+  "$id": "local_seo/Service",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "aliases": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "capacity": {
+      "enum": [
+        "confirmed",
+        "unknown",
+        "none"
+      ]
+    },
+    "evidence_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "exclusions": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "location_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "priority": {
+      "enum": [
+        "main",
+        "offered",
+        "declined",
+        "unknown"
+      ]
+    },
+    "schema_version": {
+      "const": "local_seo/1"
+    },
+    "service_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "tenant": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "value": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unknown"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "tenant",
+    "location_id",
+    "service_id",
+    "aliases",
+    "exclusions",
+    "priority",
+    "capacity",
+    "evidence_ref"
+  ],
+  "title": "Service",
+  "type": "object"
+}

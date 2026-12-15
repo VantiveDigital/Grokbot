@@ -1,0 +1,17 @@
+{
+  "_why_invalid": "a decision needs at least one evidence reference",
+  "action": "Ask recent customers for a genuine review by text.",
+  "due_at": "2027-01-11",
+  "evidence_refs": [],
+  "issue_id": "fellside-roofing/gw-loc-roof-1/review_gap/all",
+  "kind": "review_gap",
+  "location_id": "gw-loc-roof-1",
+  "mechanism": "Prominence",
+  "owner": "Client Success",
+  "rank": "primary",
+  "schema_version": "local_seo/1",
+  "service_id": null,
+  "state": "proposed",
+  "success_test": "Review count reaches 19 with no request filtering.",
+  "tenant": "fellside-roofing"
+}

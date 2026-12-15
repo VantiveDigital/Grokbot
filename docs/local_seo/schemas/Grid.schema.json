@@ -1,0 +1,64 @@
+{
+  "$id": "local_seo/Grid",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "centre_rationale": {
+      "type": "string"
+    },
+    "centre_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "corner_km": {
+      "type": "number"
+    },
+    "grid_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "half_width_km": {
+      "minimum": 0.1,
+      "type": "number"
+    },
+    "location_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "mask_hash": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "point_hash": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "local_seo/1"
+    },
+    "size": {
+      "minimum": 3,
+      "type": "integer"
+    },
+    "spacing_km": {
+      "type": "number"
+    },
+    "tenant": {
+      "minLength": 3,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "tenant",
+    "location_id",
+    "grid_id",
+    "centre_ref",
+    "point_hash",
+    "mask_hash",
+    "size",
+    "half_width_km"
+  ],
+  "title": "Grid",
+  "type": "object"
+}

@@ -1,0 +1,92 @@
+{
+  "$id": "local_seo/Location",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "business_type": {
+      "enum": [
+        "service_area",
+        "storefront",
+        "hybrid",
+        "unknown"
+      ]
+    },
+    "cid": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "location_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "nation": {
+      "enum": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland",
+        null
+      ]
+    },
+    "place_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "profile_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "const": "local_seo/1"
+    },
+    "service_zones": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "served": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "served",
+          "source"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "tenant": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "timezone": {
+      "const": "Europe/London"
+    }
+  },
+  "required": [
+    "schema_version",
+    "tenant",
+    "location_id",
+    "profile_ref",
+    "place_id",
+    "business_type",
+    "timezone",
+    "service_zones"
+  ],
+  "title": "Location",
+  "type": "object"
+}

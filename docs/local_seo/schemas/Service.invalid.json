@@ -1,0 +1,19 @@
+{
+  "_why_invalid": "capacity has a closed vocabulary",
+  "aliases": [
+    "roof repairs",
+    "roofer"
+  ],
+  "capacity": "probably",
+  "evidence_ref": "onboarding:2026-11-02",
+  "exclusions": [
+    "roofing jobs"
+  ],
+  "location_id": "gw-loc-roof-1",
+  "name": "Roof repair",
+  "priority": "main",
+  "schema_version": "local_seo/1",
+  "service_id": "roof_repair",
+  "tenant": "fellside-roofing",
+  "value": "high"
+}

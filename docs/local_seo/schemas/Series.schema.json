@@ -1,0 +1,64 @@
+{
+  "$id": "local_seo/Series",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "device": {
+      "enum": [
+        "mobile",
+        "desktop"
+      ]
+    },
+    "grid_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "locale": {
+      "pattern": "^[a-z]{2}-[A-Z]{2}$",
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "method_version": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "local_seo/1"
+    },
+    "series_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "surface": {
+      "enum": [
+        "organic_local_pack",
+        "maps",
+        "legacy_combined"
+      ]
+    },
+    "tenant": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "term_id": {
+      "minLength": 3,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "tenant",
+    "location_id",
+    "series_id",
+    "term_id",
+    "grid_id",
+    "device",
+    "locale",
+    "method_version"
+  ],
+  "title": "Series",
+  "type": "object"
+}
