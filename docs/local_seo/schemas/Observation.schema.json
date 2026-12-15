@@ -1,0 +1,159 @@
+{
+  "$id": "local_seo/Observation",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "collected_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "type": "string"
+    },
+    "cost": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "cost_state": {
+      "enum": [
+        "charged",
+        "estimated",
+        "reserved_unreconciled",
+        "none",
+        "unknown"
+      ]
+    },
+    "display_position": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "location_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "maps_rank": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "maps_status": {
+      "enum": [
+        "found",
+        "not_found_within_depth",
+        "no_results",
+        "error",
+        "not_requested",
+        "legacy"
+      ]
+    },
+    "match_method": {
+      "enum": [
+        "place_id",
+        "cid",
+        "phone_and_domain",
+        "legacy_unverified",
+        "none",
+        "conflict",
+        "ambiguous"
+      ]
+    },
+    "pack_null_reason": {
+      "enum": [
+        null,
+        "unavailable",
+        "delayed",
+        "masked",
+        "ambiguous",
+        "error",
+        "incomplete",
+        "not_requested",
+        "not_found_within_depth",
+        "no_pack",
+        "legacy_unresolved"
+      ]
+    },
+    "pack_rank": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "pack_status": {
+      "enum": [
+        "hit",
+        "absent",
+        "no_pack",
+        "error",
+        "ambiguous",
+        "legacy_hit",
+        "legacy_miss",
+        "not_requested"
+      ]
+    },
+    "point_id": {
+      "pattern": "^r\\d+c\\d+$",
+      "type": "string"
+    },
+    "provider_depth": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "raw_maps_rank": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "run_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "local_seo/1"
+    },
+    "series_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "valid",
+        "error",
+        "ambiguous",
+        "masked",
+        "incomplete"
+      ]
+    },
+    "tenant": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "zoom": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "tenant",
+    "location_id",
+    "run_id",
+    "series_id",
+    "point_id",
+    "status",
+    "pack_status",
+    "pack_rank",
+    "maps_status",
+    "match_method",
+    "cost",
+    "collected_at"
+  ],
+  "title": "Observation",
+  "type": "object"
+}

@@ -1,0 +1,77 @@
+{
+  "$id": "local_seo/Term",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "exact_text": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "geo_scope": {
+      "pattern": "^(implicit|near_me|explicit:.+)$",
+      "type": "string"
+    },
+    "intent": {
+      "enum": [
+        "hire",
+        "price_research",
+        "information",
+        "employment",
+        "diy",
+        "supplier",
+        "branded",
+        "unknown"
+      ]
+    },
+    "location_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "rationale": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "role": {
+      "enum": [
+        "anchor",
+        "opportunity",
+        "exploration",
+        "candidate",
+        "branded_diagnostic",
+        "excluded",
+        "withheld"
+      ]
+    },
+    "schema_version": {
+      "const": "local_seo/1"
+    },
+    "service_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tenant": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "term_id": {
+      "minLength": 3,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "tenant",
+    "location_id",
+    "term_id",
+    "exact_text",
+    "intent",
+    "service_id",
+    "geo_scope",
+    "role",
+    "rationale"
+  ],
+  "title": "Term",
+  "type": "object"
+}

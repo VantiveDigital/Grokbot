@@ -1,0 +1,12 @@
+{
+  "device": "mobile",
+  "grid_id": "grid_0123456789ab",
+  "locale": "en-GB",
+  "location_id": "gw-loc-roof-1",
+  "method_version": "pack-v2",
+  "schema_version": "local_seo/1",
+  "series_id": "ser_0123456789abcdefghij",
+  "surface": "organic_local_pack",
+  "tenant": "fellside-roofing",
+  "term_id": "term_abc123"
+}

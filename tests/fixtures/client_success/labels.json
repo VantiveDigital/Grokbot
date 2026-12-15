@@ -1,0 +1,12 @@
+{
+ "home": {
+  "category": "genuine",
+  "reason": "asked for a house move",
+  "confidence": "high"
+ },
+ "supplier": {
+  "category": "other",
+  "reason": "supplier",
+  "confidence": "high"
+ }
+}

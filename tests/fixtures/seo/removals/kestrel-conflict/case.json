@@ -1,0 +1,3231 @@
+{
+ "as_of": "2026-12-14T19:00:00Z",
+ "registry": {
+  "brand_names": [
+   "Kestrel Removals"
+  ],
+  "cid": "900000000003",
+  "display_name": "Kestrel Removals",
+  "domain": "kestrelremovals.example",
+  "gbp_location_id": "locations/syn-rem-9",
+  "groundwork_client_id": "gw-client-rem-9",
+  "groundwork_location_id": "gw-loc-rem-9",
+  "main_town": "Northampton",
+  "nation": "England",
+  "phone": "01604 000001",
+  "place_id": "synthetic-place-kestrel-cf",
+  "primary_grid": "northampton-7x7-5km",
+  "tenant": "kestrel-conflict",
+  "trade": "Removals"
+ },
+ "schema": "local_seo_case/1",
+ "sources": {
+  "catalogue": {
+   "collected_at": "2026-12-13T09:00:00Z",
+   "ids": {
+    "groundwork_client_id": "gw-client-rem-9"
+   },
+   "known_places": [
+    "Kettering",
+    "Bedford",
+    "Northampton"
+   ],
+   "services": [
+    {
+     "aliases": [
+      "man and van",
+      "man with a van",
+      "man with van",
+      "small removals"
+     ],
+     "capacity": "confirmed",
+     "evidence_ref": "onboarding form",
+     "name": "Man and van",
+     "priority": "main",
+     "service_id": "man_and_van",
+     "value": "medium"
+    },
+    {
+     "aliases": [
+      "house removals",
+      "removals",
+      "removal company",
+      "removals company"
+     ],
+     "capacity": "confirmed",
+     "evidence_ref": "onboarding form",
+     "name": "House removals",
+     "priority": "main",
+     "service_id": "house_removals",
+     "value": "high"
+    },
+    {
+     "aliases": [
+      "office removals",
+      "commercial removals"
+     ],
+     "capacity": "unknown",
+     "evidence_ref": "onboarding form ('do', not main)",
+     "name": "Office removals",
+     "priority": "offered",
+     "requires_confirmation": true,
+     "service_id": "office_removals",
+     "value": "unknown"
+    },
+    {
+     "aliases": [
+      "piano movers",
+      "piano removals"
+     ],
+     "capacity": "none",
+     "evidence_ref": "Nik's call notes: no pianos",
+     "name": "Piano moving",
+     "priority": "declined",
+     "service_id": "piano"
+    }
+   ],
+   "zones": [
+    {
+     "name": "Northampton",
+     "served": true,
+     "source": "onboarding"
+    },
+    {
+     "name": "Duston",
+     "served": true,
+     "source": "onboarding"
+    },
+    {
+     "name": "Kingsthorpe",
+     "served": true,
+     "source": "onboarding"
+    },
+    {
+     "name": "Wellingborough",
+     "served": false,
+     "source": "Nik"
+    }
+   ]
+  },
+  "delivery": {
+   "collected_at": "2026-12-13T09:00:00Z",
+   "faults": [],
+   "ids": {
+    "groundwork_client_id": "gw-client-rem-9"
+   },
+   "profile_verified": true
+  },
+  "grids": {
+   "collected_at": "2026-12-13T09:00:00Z",
+   "grids": [
+    {
+     "centre": {
+      "lat": 52.2405,
+      "lng": -0.9027,
+      "rationale": "main town on the onboarding form; home address not used",
+      "ref": "Northampton town centre (public)"
+     },
+     "grid_key": "northampton-7x7-5km",
+     "half_width_km": 5.0,
+     "mask": {
+      "points": [
+       "r0c6",
+       "r1c6"
+      ],
+      "reason": "reservoir and open water",
+      "rule": "exclude_points"
+     },
+     "size": 7
+    }
+   ],
+   "ids": {
+    "groundwork_location_id": "gw-loc-rem-1"
+   }
+  },
+  "onboarding": {
+   "collected_at": "2026-12-13T09:00:00Z",
+   "ids": {
+    "groundwork_client_id": "gw-client-rem-9"
+   },
+   "services": [
+    {
+     "name": "Man and van",
+     "status": "main"
+    },
+    {
+     "name": "House removals",
+     "status": "main"
+    },
+    {
+     "name": "Office removals",
+     "status": "do"
+    },
+    {
+     "name": "Packing",
+     "status": "do"
+    }
+   ]
+  },
+  "reviews": {
+   "collected_at": "2026-12-13T09:00:00Z",
+   "ids": {
+    "gbp_location_id": "locations/syn-rem-OTHER"
+   },
+   "total": 9
+  },
+  "scans": {
+   "collected_at": "2026-12-10T10:10:00Z",
+   "ids": {
+    "groundwork_location_id": "gw-loc-rem-1"
+   },
+   "runs": [
+    {
+     "completed_at": "2026-12-10T10:00:00Z",
+     "depth": 10,
+     "device": "mobile",
+     "flags": [],
+     "grid_key": "northampton-7x7-5km",
+     "method": "pack-v2",
+     "points": [
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r0c0"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r0c1"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r0c2"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r0c3"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r0c4"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r0c5"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r0c6"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r1c0"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r1c1"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r1c2"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r1c3"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r1c4"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r1c5"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r1c6"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r2c0"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r2c1"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "700000000001",
+            "domain": "kestrelremovals.example",
+            "is_paid": false,
+            "phone": "01604 000001",
+            "rating": {
+             "value": 5,
+             "votes_count": 9
+            },
+            "title": "Kestrel Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r2c2"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "700000000001",
+            "domain": "kestrelremovals.example",
+            "is_paid": false,
+            "phone": "01604 000001",
+            "rating": {
+             "value": 5,
+             "votes_count": 9
+            },
+            "title": "Kestrel Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r2c3"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "700000000001",
+            "domain": "kestrelremovals.example",
+            "is_paid": false,
+            "phone": "01604 000001",
+            "rating": {
+             "value": 5,
+             "votes_count": 9
+            },
+            "title": "Kestrel Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r2c4"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r2c5"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r2c6"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r3c0"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r3c1"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "700000000001",
+            "domain": "kestrelremovals.example",
+            "is_paid": false,
+            "phone": "01604 000001",
+            "rating": {
+             "value": 5,
+             "votes_count": 9
+            },
+            "title": "Kestrel Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r3c2"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "700000000001",
+            "domain": "kestrelremovals.example",
+            "is_paid": false,
+            "phone": "01604 000001",
+            "rating": {
+             "value": 5,
+             "votes_count": 9
+            },
+            "title": "Kestrel Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r3c3"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "700000000001",
+            "domain": "kestrelremovals.example",
+            "is_paid": false,
+            "phone": "01604 000001",
+            "rating": {
+             "value": 5,
+             "votes_count": 9
+            },
+            "title": "Kestrel Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r3c4"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r3c5"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r3c6"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r4c0"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r4c1"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "700000000001",
+            "domain": "kestrelremovals.example",
+            "is_paid": false,
+            "phone": "01604 000001",
+            "rating": {
+             "value": 5,
+             "votes_count": 9
+            },
+            "title": "Kestrel Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r4c2"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "700000000001",
+            "domain": "kestrelremovals.example",
+            "is_paid": false,
+            "phone": "01604 000001",
+            "rating": {
+             "value": 5,
+             "votes_count": 9
+            },
+            "title": "Kestrel Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r4c3"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "700000000001",
+            "domain": "kestrelremovals.example",
+            "is_paid": false,
+            "phone": "01604 000001",
+            "rating": {
+             "value": 5,
+             "votes_count": 9
+            },
+            "title": "Kestrel Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r4c4"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r4c5"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r4c6"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r5c0"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r5c1"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r5c2"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r5c3"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r5c4"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r5c5"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r5c6"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r6c0"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r6c1"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r6c2"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r6c3"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r6c4"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r6c5"
+      },
+      {
+       "organic": {
+        "cost": 0.002,
+        "data": {
+         "device": "mobile",
+         "keyword": "man and van northampton",
+         "language_code": "en"
+        },
+        "result": [
+         {
+          "items": [
+           {
+            "domain": "example.org",
+            "title": "Some article",
+            "type": "organic"
+           },
+           {
+            "cid": "400000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.6,
+             "votes_count": 40
+            },
+            "title": "Swift Van Movers",
+            "type": "local_pack"
+           },
+           {
+            "cid": "500000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.8,
+             "votes_count": 22
+            },
+            "title": "Nene Valley Removals",
+            "type": "local_pack"
+           },
+           {
+            "cid": "600000000001",
+            "domain": null,
+            "is_paid": false,
+            "phone": null,
+            "rating": {
+             "value": 4.2,
+             "votes_count": 11
+            },
+            "title": "Budget Man and Van",
+            "type": "local_pack"
+           }
+          ],
+          "keyword": "man and van northampton"
+         }
+        ],
+        "status_code": 20000
+       },
+       "point_id": "r6c6"
+      }
+     ],
+     "query": "man and van northampton",
+     "run_id": "syn-rem-gw-client-rem-9-1"
+    }
+   ]
+  },
+  "search_console": {
+   "collected_at": "2026-12-13T09:00:00Z",
+   "ids": {
+    "domain": "kestrelremovals.example"
+   },
+   "queries": [
+    {
+     "clicks": 4,
+     "impressions": 90,
+     "query": "removals northampton"
+    },
+    {
+     "clicks": 11,
+     "impressions": 150,
+     "query": "man and van northampton"
+    },
+    {
+     "clicks": 0,
+     "impressions": 30,
+     "query": "removal jobs northampton"
+    },
+    {
+     "clicks": 0,
+     "impressions": 25,
+     "query": "how to pack a removal van"
+    },
+    {
+     "clicks": 6,
+     "impressions": 20,
+     "query": "kestrel removals reviews"
+    },
+    {
+     "clicks": 1,
+     "impressions": 400,
+     "query": "piano movers northampton"
+    },
+    {
+     "clicks": 1,
+     "impressions": 35,
+     "query": "office removals northampton"
+    },
+    {
+     "clicks": 0,
+     "impressions": 15,
+     "query": "removals kettering"
+    },
+    {
+     "clicks": 0,
+     "impressions": 12,
+     "query": "removals wellingborough"
+    },
+    {
+     "clicks": 0,
+     "impressions": 18,
+     "query": "removal boxes for sale"
+    }
+   ],
+   "window": [
+    "2026-11-15",
+    "2026-12-12"
+   ]
+  },
+  "volumes": {
+   "collected_at": "2026-12-13T09:00:00Z",
+   "ids": {
+    "groundwork_location_id": "gw-loc-rem-1"
+   },
+   "rows": [
+    {
+     "keyword": "man and van northampton",
+     "scope_actual": "Northampton",
+     "scope_requested": "Northampton,England,United Kingdom",
+     "volume": 320
+    },
+    {
+     "keyword": "house removals northampton",
+     "scope_actual": "Northampton",
+     "scope_requested": "Northampton,England,United Kingdom",
+     "volume": 210
+    },
+    {
+     "keyword": "piano movers northampton",
+     "scope_actual": "Northampton",
+     "scope_requested": "Northampton,England,United Kingdom",
+     "volume": 900
+    },
+    {
+     "keyword": "removals near me",
+     "scope_actual": "United Kingdom",
+     "scope_requested": "Northampton,England,United Kingdom",
+     "volume": 40500
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "collected_at": "2026-12-01T09:00:00Z",
+  "cost": 0.004,
+  "cost_state": "charged",
+  "display_position": 4,
+  "location_id": "gw-loc-roof-1",
+  "maps_rank": 1,
+  "maps_status": "found",
+  "match_method": "none",
+  "pack_null_reason": null,
+  "pack_rank": null,
+  "pack_status": "absent",
+  "point_id": "r3c6",
+  "provider_depth": 10,
+  "raw_maps_rank": 1,
+  "run_id": "syn-roof-b",
+  "schema_version": "local_seo/1",
+  "series_id": "ser_0123456789abcdefghij",
+  "status": "valid",
+  "tenant": "fellside-roofing",
+  "zoom": 17
+}
