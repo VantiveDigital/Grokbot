@@ -78,7 +78,8 @@ meta_events "Purchase" is read by funnel.ts, sales-decision.ts (stops sales text
 4. A batch is recorded as sent in full even when Meta reports fewer received. The won search reads 100 results and does not page.
 5. `meta_insights_daily` has no account column. `lead_ratings` keeps the current rating only, so past ratings cannot be rebuilt.
 
-**Do first, before changing what `Purchase` means:** give signed clients their own recorded fact and move the sales-text stop onto it. Otherwise clients could be texted as leads.
+**Do first, before changing what `Purchase` means:** give signed clients their own recorded fact. The sales-text stop (`sales-decision.ts`) also checks
+client records, submitted onboarding forms, active bookings and Won in GHL, so `Purchase` is one layer of several, but the Bridge and `pilot_checks.py` count on it too.
 
 ## Status
 
