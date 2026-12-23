@@ -574,6 +574,8 @@ def main():
             check = subprocess.run([sys.executable, str(_p.Path(__file__).with_name("doodle_pass.py"))],
                                    timeout=240, capture_output=True, check=True, text=True)
             print("== 7. INTERNAL ONLY == " + check.stdout.strip())
+            if "\nGROUNDWORK_CHECK_V1 " in check.stdout:
+                print("Doodle: save the final internal check-in via report_to_director as described in GROUNDWORK.md, once. No customer or owner message.")
         except Exception as exc:
             print("== 7. INTERNAL ONLY == Checks incomplete", type(exc).__name__)
     return 0

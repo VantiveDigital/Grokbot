@@ -58,7 +58,8 @@ def acquisition(now):
 def roster():
     from pilot_checks import read
     rows = read("select distinct slug from clients where status='active' order by slug", ())
-    names = [row["slug"] for row in rows if row["slug"] != "local-plumber"]
+    names = [row["slug"] for row in rows if row["slug"] not in
+             {"local-plumber", "tarbuck-and-son-window-and-exterior-cleaning"}]
     if not names or not all(re.fullmatch(r"[a-zA-Z0-9_-]+", n) for n in names):
         raise ValueError("roster")
     return names
@@ -90,7 +91,15 @@ def seo(names, folder):
             gaps.append(name)
     if len(gaps) == len(names):
         raise RuntimeError("missing cases")
-    return dict(items("local_seo", "care-items", "--cases", folder), gaps=gaps)
+    result = dict(items("local_seo", "care-items", "--cases", folder), gaps=gaps)
+    try:
+        from pilot_checks import read
+        from priority_review import weekly_review
+        result["priorities"] = weekly_review(names, read)
+        gaps.extend(n for n in names if len(result["priorities"].get(n, [])) != 5 and n not in gaps)
+    except Exception:
+        gaps.append("priority data unavailable")
+    return result
 
 
 def check(fn, *args):
@@ -121,6 +130,23 @@ def collect(now, root, since, weekly):
     return result
 
 
+def checkin(now, results):
+    """Only counts and freshness. Never copy tool output, names, notes or error text."""
+    checks = {}
+    for key in ("calls", "sales", "forms", "finance", "ads", "care", "seo"):
+        if key not in results:
+            continue
+        block = results[key]
+        valid = isinstance(block, dict) and isinstance(block.get("items"), list)
+        if not valid or block.get("blocked"):
+            checks[key] = {"status": "blocked", "items": 0}
+        else:
+            partial = block.get("gaps") or block.get("truncated")
+            checks[key] = {"status": "partial" if partial else "checked",
+                           "items": len(block["items"])}
+    return json.dumps({"at": now.isoformat(), "checks": checks}, separators=(",", ":"))
+
+
 def morning(now, root):
     folder = root / "doodle"
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -149,18 +175,25 @@ def morning(now, root):
             if changes:
                 notes.append(f"{key} {len(changes)} to verify")
         db.execute("INSERT INTO runs VALUES (?,?,?)", (day, now.isoformat(), json.dumps(results)))
-        return ", ".join(notes) or "No changed items in today's checks"
+        summary = ", ".join(notes) or "No changed items in today's checks"
+        return summary + "\nGROUNDWORK_CHECK_V1 " + checkin(now, results)
 
 
 if __name__ == "__main__":
     os.umask(0o077)
     root = Path(DATA)
-    if sys.argv[1:] == ["--latest"]:
+    if sys.argv[1:] in (["--latest"], ["--checkin"]):
         with closing(sqlite3.connect((root / "doodle" / "runs.sqlite").resolve().as_uri()+"?mode=ro", uri=True)) as db:
             stamp, payload = db.execute("SELECT stamp,payload FROM runs ORDER BY day DESC LIMIT 1").fetchone()
-            print(json.dumps({"checked": stamp, "checks": json.loads(payload)}))
+            if sys.argv[1:] == ["--checkin"]:
+                at = datetime.fromisoformat(stamp)
+                if at.date() != datetime.now(UK).date():
+                    sys.exit("No check-in for today")
+                print(checkin(at, json.loads(payload)))
+            else:
+                print(json.dumps({"checked": stamp, "checks": json.loads(payload)}))
     elif len(sys.argv) == 1:
         DEADLINE = time.monotonic() + 220
         print(morning(datetime.now(UK), root))
     else:
-        sys.exit("Use no arguments or --latest")
+        sys.exit("Use no arguments, --latest or --checkin")

@@ -11,6 +11,34 @@ import doodle_pass as d
 
 
 class Morning(unittest.TestCase):
+    def test_priority_review(self):
+        from priority_review import weekly_review
+        row = dict(slug="test", term="service", samples=49, point_count=49, near=1,
+                   unchecked=0, search_hits=0, map_hits=1, completed_at=self.now)
+        rows = [dict(row, **change) for change in
+                [{}, {"samples": 0}, {"samples": 48}, {"unchecked": 1},
+                 {"near": 0, "map_hits": 0}, {"slug":"other"}]]
+        result = weekly_review(["test"], lambda sql, params: rows)
+        self.assertEqual(list(result), ["test"])
+        self.assertEqual([x["next"] for x in result["test"]], [
+            "review_service_page_and_matching_projects", "await_baseline",
+            "verify_measurement", "verify_measurement", "verify_identity_area_and_service"])
+
+    def test_internal_receipt(self):
+        raw = d.checkin(self.now, {"calls": {"items": ["private"]},
+            "forms": {"blocked": "secret"}, "care": {"items": [], "gaps": ["name"]},
+            "seo": {}, "irrelevant": {"items": []}})
+        self.assertEqual(json.loads(raw), {"at": self.now.isoformat(), "checks": {
+            "calls": {"status": "checked", "items": 1},
+            "forms": {"status": "blocked", "items": 0},
+            "care": {"status": "partial", "items": 0},
+            "seo": {"status": "blocked", "items": 0}}})
+
+    @patch("doodle_pass.collect", return_value={"calls":{"items":[]}, "forms":{"items":[]}})
+    def test_one_receipt_per_saved_pass(self, collect):
+        a = d.morning(self.now, self.root)
+        self.assertEqual(a.count("GROUNDWORK_CHECK_V1 "), 1)
+        self.assertNotIn("GROUNDWORK_CHECK_V1 ", d.morning(self.now, self.root))
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)

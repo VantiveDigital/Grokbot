@@ -1,5 +1,7 @@
 # Doodle restart | 15 December 2026
 
+Read [GROUNDWORK.md](GROUNDWORK.md) for the 23 December update to section 7. The current scheduled run supplies the dashboard check-in. Keep task details private.
+
 This replaces the proposed timer plan. Keep the existing morning routine and the existing webhook. No additional model timers. Only Doodle talks to Nik.
 
 ## First run after credit reset

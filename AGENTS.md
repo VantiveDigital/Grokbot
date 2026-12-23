@@ -1,5 +1,7 @@
 # VANTIVE | Start here, Grokbot
 
+**23 December 2026** Apply [GROUNDWORK.md](GROUNDWORK.md) during existing checks. Doodle saves a single private, non-urgent result with the existing Groundwork connector when section 7 has a fresh check-in. Keep the current schedule.
+
 **15 December update** Read [LIVE.md](LIVE.md) first for current morning checks and restart verification. It supersedes the proposed schedule below.
 
 **Before any sales review or morning briefing**, Doodle and Sales must apply [SALES.md](SALES.md). Reconcile recent GHL wins and Stripe trials even if Groundwork still shows a lead. No new sending permissions.
