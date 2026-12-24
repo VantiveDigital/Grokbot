@@ -13,6 +13,7 @@ from lib import clients  # noqa: E402
 from lib.checks import Digest, fresh, latest, run  # noqa: E402
 from lib.common import uk_today, onboarding_url  # noqa: E402
 from lib.workflow_profile import inventory
+from lib.site_scope import website_handoff
 
 
 def main():
@@ -29,6 +30,9 @@ def main():
     d.note(f"{len(cs)} clients in onboarding/trial: " + ", ".join(c['name'] for c in cs))
     for c in cs:
         s, n = c["slug"], c["name"]
+        scope, tasks = website_handoff(c)
+        for task in tasks:
+            (d.note if scope == "external" else d.need)(f"{n}: {task}")
         end = c.get("trial_end") or c.get("current_period_end")
         if c.get("billing_status") == "trialing" and end:
             left = (date.fromisoformat(end[:10]) - today).days
@@ -49,7 +53,8 @@ def main():
                 d.need(f"{n}: Google audit unavailable. Verify services before sign-off")
             nap, _, _ = fresh("nap_check", s, 72, ["--client", s])
             if nap and nap.get("problems"):
-                d.need(f"{n}: website vs profile mismatch: {', '.join(p.replace('_match', '') for p in nap['problems'])}")
+                label = "third-party site, flag only" if scope == "external" else "website vs profile mismatch"
+                d.need(f"{n}: {label}: {', '.join(p.replace('_match', '') for p in nap['problems'])}")
         else:
             d.need(f"{n}: no Google profile id on file")
         if c.get("ghl_location_id"):
