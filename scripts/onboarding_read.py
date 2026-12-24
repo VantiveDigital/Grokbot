@@ -62,7 +62,9 @@ def summary(row):
     return {"business_name": b.get("businessName") or row.get("business_name"), "first_name": b.get("firstName") or row.get("first_name"),
             "mobile": b.get("mobile") or row.get("phone"), "customer_phone": b.get("customerPhone"), "town": b.get("town") or row.get("town"),
             "serves_at": b.get("servesAt"), "years_trading": b.get("yearsTrading") or (a.get("why") or {}).get("yearsTrading"),
-            "services": [s.get("name") for s in (a.get("services") or {}).get("items", []) if s.get("name")],
+            "services": [s["name"] for s in (a.get("services") or {}).get("items", []) if s.get("name") and s.get("status") in ("main", "do")],
+            "excluded_services": [s["name"] for s in (a.get("services") or {}).get("items", []) if s.get("name") and s.get("status") == "dont"],
+            "service_notes": (a.get("services") or {}).get("avoid") or "",
             "towns": (a.get("areas") or {}).get("towns") or [], "has_google_profile": g.get("hasProfile"),
             "hours": a.get("hours"), "missing_sections": [s for s in SECTIONS if s not in (row.get("steps_done") or [])]}
 

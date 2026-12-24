@@ -18,4 +18,7 @@ def get(slug):
 
 
 def active():
-    return [c for c in load_all() if c.get("is_client", True) and c.get("status") not in ("churned",)]
+    return [c for c in load_all() if c.get("is_client", True)
+            and c.get("status") not in ("churned", "paused", "dormant")
+            and c.get("billing_status") not in ("canceled", "cancelled")
+            and c.get("slug") not in ("tarbuck-and-son-window-and-exterior-cleaning", "local-plumber")]

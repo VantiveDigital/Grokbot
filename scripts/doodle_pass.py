@@ -110,7 +110,9 @@ def check(fn, *args):
 
 
 def collect(now, root, since, weekly):
+    from onboarding_readiness import readiness
     result = {
+        "onboarding": check(readiness),
         "calls": check(items, "morning_calls"),
         "sales": check(items, "pilot_checks", "sales"),
         "forms": check(items, "pilot_checks", "forms", "--since", since.isoformat()),
@@ -133,7 +135,7 @@ def collect(now, root, since, weekly):
 def checkin(now, results):
     """Only counts and freshness. Never copy tool output, names, notes or error text."""
     checks = {}
-    for key in ("calls", "sales", "forms", "finance", "ads", "care", "seo"):
+    for key in ("calls", "sales", "forms", "onboarding", "finance", "ads", "care", "seo"):
         if key not in results:
             continue
         block = results[key]
@@ -174,6 +176,10 @@ def morning(now, root):
             changes = [i for i in block.get("items", []) if key == "calls" or i not in previous]
             if changes:
                 notes.append(f"{key} {len(changes)} to verify")
+                if key == "onboarding":
+                    for item in changes:
+                        if re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", item["slug"]):
+                            notes.append(item["slug"] + " " + ", ".join(item["checks"]))
         db.execute("INSERT INTO runs VALUES (?,?,?)", (day, now.isoformat(), json.dumps(results)))
         summary = ", ".join(notes) or "No changed items in today's checks"
         return summary + "\nGROUNDWORK_CHECK_V1 " + checkin(now, results)

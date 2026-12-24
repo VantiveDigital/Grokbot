@@ -73,8 +73,17 @@ class Morning(unittest.TestCase):
     def test_missing_is_not_zero(self, run):
         with patch("doodle_pass.roster", side_effect=KeyError):
             result = d.collect(self.now, self.root, self.now, True)
-        self.assertEqual(len(result), 7)
+        self.assertEqual(len(result), 8)
         self.assertTrue(all(row.get("blocked") for row in result.values()))
+
+    def test_onboarding_evidence(self):
+        from onboarding_readiness import check_rows
+        ready = dict(slug="test", linked=True, captured=True, rank_tracking=True, starts=5,
+                     state="ready", stale=False, review_conflict=False, services=32, planned=False)
+        self.assertEqual(check_rows([ready])["items"], [])
+        gaps = check_rows([dict(ready, starts=2, services=6, review_conflict=True)])["items"]
+        self.assertEqual(len(gaps[0]["checks"]), 3)
+        self.assertIn("prepare service research", gaps[0]["checks"][-1])
 
     @patch("doodle_pass.items")
     def test_bad_finance(self, items):

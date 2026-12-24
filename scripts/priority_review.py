@@ -13,6 +13,7 @@ from clients c join locations l on c.id=l.client_id and l.is_primary
 join lateral (select id,term,priority from keywords where location_id=l.id
               and is_active order by priority,term limit 5) k on true
 left join lateral (select id,completed_at,point_count from rank_scans where location_id=l.id
+                   and validated is distinct from false and (measured_place is null or measured_place=l.google_place_id)
                    and status='complete' and grid_generation=l.grid_generation
                    order by completed_at desc limit 1) s on true
 left join rank_snapshots p on p.scan_id=s.id and p.keyword_id=k.id

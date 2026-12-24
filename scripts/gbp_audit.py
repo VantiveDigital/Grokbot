@@ -78,6 +78,10 @@ def audit(c):
     except Exception as e:
         out["errors"]["reviews"] = redact(e)[:120]
     cats = loc.get("categories") or {}
+    out["described_services"] = sum(
+        bool((item.get("structuredServiceItem") or {}).get("description") or
+             ((item.get("freeFormServiceItem") or {}).get("label") or {}).get("description"))
+        for item in (loc.get("serviceItems") or []))
     out.update(description_chars=len((loc.get("profile") or {}).get("description") or ""), hours=bool(loc.get("regularHours")),
                extra_categories=len(cats.get("additionalCategories") or []), services=len(loc.get("serviceItems") or []),
                website=loc.get("websiteUri"), phone=(loc.get("phoneNumbers") or {}).get("primaryPhone"),

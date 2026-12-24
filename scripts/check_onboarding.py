@@ -39,8 +39,14 @@ def main():
             if a:
                 if a.get("voice_of_merchant") is not True:
                     d.need(f"{n}: Google profile not verified ({a.get('verification_state')})")
-                if a.get("services", 0) < 28:
+                if not isinstance(a.get("services"), int):
+                    d.need(f"{n}: verify Google service inventory before sign-off")
+                elif a["services"] < 28:
                     d.need(f"{n}: only {a['services']} services on the profile (target ~32, matching the website)")
+                if a.get("services") and a.get("described_services") != a["services"]:
+                    d.need(f"{n}: verify descriptions on every listed service")
+            else:
+                d.need(f"{n}: Google audit unavailable. Verify services before sign-off")
             nap, _, _ = fresh("nap_check", s, 72, ["--client", s])
             if nap and nap.get("problems"):
                 d.need(f"{n}: website vs profile mismatch: {', '.join(p.replace('_match', '') for p in nap['problems'])}")
