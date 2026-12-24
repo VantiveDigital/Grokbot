@@ -1,0 +1,94 @@
+{
+  "$id": "local_seo/Decision",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "due_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": "string"
+    },
+    "evidence_refs": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "issue_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "location_id": {
+      "minLength": 3,
+      "type": "string"
+    },
+    "mechanism": {
+      "type": "string"
+    },
+    "owner": {
+      "enum": [
+        "Client Success",
+        "Operations",
+        "Onboarding",
+        "Doodle"
+      ]
+    },
+    "rank": {
+      "enum": [
+        "primary",
+        "alternative",
+        "observe",
+        "hold"
+      ]
+    },
+    "schema_version": {
+      "const": "local_seo/1"
+    },
+    "service_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "proposed",
+        "approved",
+        "applied",
+        "observing",
+        "reviewed",
+        "reverted",
+        "held"
+      ]
+    },
+    "success_test": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "tenant": {
+      "minLength": 3,
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "tenant",
+    "location_id",
+    "issue_id",
+    "evidence_refs",
+    "owner",
+    "action",
+    "due_at",
+    "state",
+    "success_test"
+  ],
+  "title": "Decision",
+  "type": "object"
+}

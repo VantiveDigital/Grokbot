@@ -1,0 +1,5 @@
+"""Financial intelligence, offline release candidate. Reads saved files, never calls a service or moves money."""
+ENGINE_VERSION = "0.1.0-rc1"
+DEFINITIONS_VERSION = "2026-12-15.1"
+SCHEMA_VERSION = "vantive.finance.snapshot.v1"
+FIXTURE_VERSION = "vantive-finance-v1"

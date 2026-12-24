@@ -1,0 +1,24 @@
+{
+  "_why_invalid": "timezone must be Europe/London",
+  "business_type": "service_area",
+  "cid": "100000000000000001",
+  "location_id": "gw-loc-roof-1",
+  "nation": "England",
+  "place_id": "ChIJsyntheticRoof01",
+  "profile_ref": "gbp-loc-roof-1",
+  "schema_version": "local_seo/1",
+  "service_zones": [
+    {
+      "name": "Preston",
+      "served": true,
+      "source": "onboarding"
+    },
+    {
+      "name": "Blackpool",
+      "served": false,
+      "source": "owner_note"
+    }
+  ],
+  "tenant": "fellside-roofing",
+  "timezone": "UTC"
+}

@@ -1,0 +1,16 @@
+{
+  "_why_invalid": "verdict has a closed vocabulary",
+  "baseline_ids": [
+    "syn-roof-a"
+  ],
+  "confounders": [],
+  "decision_id": "exp_0123456789ab",
+  "followup_ids": [
+    "syn-roof-b"
+  ],
+  "location_id": "gw-loc-roof-1",
+  "reason": "target metric improved with usable coverage",
+  "schema_version": "local_seo/1",
+  "tenant": "fellside-roofing",
+  "verdict": "success"
+}

@@ -1,0 +1,13 @@
+{
+  "_why_invalid": "geo scope must be implicit, near_me or explicit:<place>",
+  "exact_text": "roof repair preston",
+  "geo_scope": "nationwide",
+  "intent": "hire",
+  "location_id": "gw-loc-roof-1",
+  "rationale": "fit 5/5; intent 5/5; demand 4/5; reachable 3/5; evidence 4/5",
+  "role": "anchor",
+  "schema_version": "local_seo/1",
+  "service_id": "roof_repair",
+  "tenant": "fellside-roofing",
+  "term_id": "term_abc123"
+}

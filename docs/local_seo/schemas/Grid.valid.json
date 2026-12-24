@@ -1,0 +1,14 @@
+{
+  "centre_rationale": "town centre of the main served town, not the owner's address",
+  "centre_ref": "base-town-centre",
+  "corner_km": 7.071,
+  "grid_id": "grid_0123456789ab",
+  "half_width_km": 5.0,
+  "location_id": "gw-loc-roof-1",
+  "mask_hash": "mask_none",
+  "point_hash": "pts_0123456789abcdef",
+  "schema_version": "local_seo/1",
+  "size": 7,
+  "spacing_km": 1.667,
+  "tenant": "fellside-roofing"
+}

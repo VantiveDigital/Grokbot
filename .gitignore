@@ -4,3 +4,7 @@ __pycache__/
 *.env
 venv/
 .venv/
+data/
+state/
+clients.json
+owner.json
